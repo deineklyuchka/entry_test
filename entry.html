@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Вхідний тест з англійської мови | Ruslan Kliuchka · English Placement Test</title>
+    <style>
+        :root {
+            --primary: #2a52be;
+            --primary-hover: #1e3d92;
+            --primary-600: #2447a8;
+            --primary-300: #8ea6e6;
+            --primary-100: #dbe5ff;
+            --orange: #ffa203;
+            --orange-hover: #e69102;
+            --dark: #172033;
+            --light: #edf2ff;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+
+            --bg: #f3f6ff;
+            --surface: #ffffff;
+            --surface-2: #f6f8ff;
+            --surface-3: #eef2ff;
+            --text: #172033;
+            --text-soft: #4b5873;
+            --text-mute: #7a869e;
+            --line: rgba(23, 32, 51, 0.09);
+            --line-strong: rgba(42, 82, 190, 0.28);
+            --glass: rgba(255, 255, 255, 0.78);
+            --ring-track: rgba(42, 82, 190, 0.12);
+            --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.06), 0 1px 3px rgba(23, 32, 51, 0.05);
+            --shadow-md: 0 6px 18px -6px rgba(23, 32, 51, 0.12), 0 2px 6px rgba(23, 32, 51, 0.04);
+            --shadow-lg: 0 24px 60px -24px rgba(31, 50, 110, 0.28), 0 8px 20px -10px rgba(23, 32, 51, 0.08);
+            --glow: 0 0 0 4px rgba(42, 82, 190, 0.14);
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: all 0.25s var(--ease);
+            --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0c1220;
+            --surface: #141c2f;
+            --surface-2: #19223a;
+            --surface-3: #1e2944;
+            --text: #eaf0ff;
+            --text-soft: #b4c0dc;
+            --text-mute: #8493b3;
+            --line: rgba(255, 255, 255, 0.09);
+            --line-strong: rgba(142, 166, 230, 0.5);
+            --glass: rgba(16, 23, 40, 0.78);
+            --ring-track: rgba(142, 166, 230, 0.18);
+            --light: #1e2944;
+            --gray-100: #1a2339;
+            --gray-200: #263250;
+            --gray-300: #3a4868;
+            --gray-500: #8d9bb9;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.55);
+            --shadow-lg: 0 28px 60px -24px rgba(0, 0, 0, 0.7);
+            --glow: 0 0 0 4px rgba(142, 166, 230, 0.2);
+            color-scheme: dark;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+        }
+
+        /* ---------- BACKGROUND ---------- */
+        .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .bg-layer::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                radial-gradient(900px 520px at 12% -8%, rgba(42, 82, 190, 0.16), transparent 62%),
+                radial-gradient(760px 480px at 100% 6%, rgba(255, 162, 3, 0.10), transparent 60%),
+                radial-gradient(900px 600px at 50% 112%, rgba(42, 82, 190, 0.10), transparent 62%);
+        }
+        .bg-layer::after {
+            content: ""; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            opacity: 0.45;
+            -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+        }
+        .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; will-change: transform; }
+        .blob.b1 { width: 340px; height: 340px; background: #2a52be; top: -120px; left: -90px; animation: floaty 18s ease-in-out infinite; }
+        .blob.b2 { width: 260px; height: 260px; background: #ffa203; opacity: 0.16; bottom: 8%; right: -80px; animation: floaty 22s ease-in-out infinite reverse; }
+        :root[data-theme="dark"] .blob { opacity: 0.22; }
+        :root[data-theme="dark"] .blob.b2 { opacity: 0.1; }
+        @keyframes floaty { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(24px, 30px, 0); } }
+
+        /* ---------- HEADER ---------- */
+        .brand-header {
+            position: sticky; top: 0; z-index: 20;
+            padding: calc(0.7rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) 0.7rem max(1rem, env(safe-area-inset-left, 0px));
+            background: var(--glass);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .header-container { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; }
+        .brand-lockup { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+        .brand-mark {
+            width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
+            display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em;
+            background: linear-gradient(140deg, var(--primary) 0%, #4a73e0 100%);
+            box-shadow: 0 6px 14px -4px rgba(42, 82, 190, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            position: relative;
+        }
+        .brand-mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); border: 2px solid var(--surface); }
+        .brand-identity { display: flex; flex-direction: column; min-width: 0; }
+        .brand-name { font-size: 0.95rem; font-weight: 800; color: var(--text); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+        .brand-name span { color: var(--primary); }
+        :root[data-theme="dark"] .brand-name span { color: var(--primary-300); }
+        .brand-handle { font-size: 0.78rem; color: var(--text-mute); font-weight: 600; margin-top: 0.15rem; }
+
+        .header-right { display: flex; align-items: center; gap: 0.6rem; }
+        .social-links { display: flex; gap: 0.35rem; align-items: center; }
+        .social-link, .icon-btn {
+            width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px;
+            color: var(--text-soft); text-decoration: none; background: transparent; border: 1px solid transparent; cursor: pointer;
+            transition: var(--transition);
+        }
+        .social-link:hover, .icon-btn:hover { color: var(--primary); background: var(--surface-3); border-color: var(--line); transform: translateY(-2px); }
+        :root[data-theme="dark"] .social-link:hover, :root[data-theme="dark"] .icon-btn:hover { color: var(--primary-300); }
+        .icon-btn svg .moon { display: none; }
+        :root[data-theme="dark"] .icon-btn svg .sun { display: none; }
+        :root[data-theme="dark"] .icon-btn svg .moon { display: block; }
+
+        :focus-visible { outline: 3px solid rgba(42, 82, 190, 0.55); outline-offset: 3px; border-radius: 10px; }
+        :root[data-theme="dark"] :focus-visible { outline-color: rgba(142, 166, 230, 0.8); }
+
+        /* ---------- LAYOUT ---------- */
+        main { position: relative; z-index: 1; flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1.25rem, 4vw, 3rem) max(1rem, env(safe-area-inset-right, 0px)) clamp(1.5rem, 4vw, 3rem) max(1rem, env(safe-area-inset-left, 0px)); }
+        .container { width: 100%; max-width: 760px; margin: 0 auto; }
+
+        /* ---------- SCREENS & CARDS ---------- */
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeInScreen 0.38s var(--ease) both; }
+        @keyframes fadeInScreen { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .card {
+            background: var(--surface); border-radius: var(--radius-xl); padding: clamp(1.25rem, 4.5vw, 2.5rem);
+            box-shadow: var(--shadow-lg); border: 1px solid var(--line); position: relative; overflow: hidden;
+        }
+        .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--primary), #5b84ee 60%, var(--orange)); opacity: 0.9; }
+
+        /* ---------- START / HERO ---------- */
+        .start-card { text-align: center; padding-top: clamp(2rem, 6vw, 3.4rem); padding-bottom: clamp(1.75rem, 5vw, 2.8rem); }
+        .start-card::after {
+            content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; top: -190px; left: 50%; margin-left: -180px;
+            background: radial-gradient(circle, rgba(42, 82, 190, 0.16), transparent 68%); pointer-events: none;
+        }
+        .hero-brand { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.85rem 0.35rem 0.4rem; border-radius: var(--radius-full); background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 1.4rem; position: relative; z-index: 1; }
+        .hero-brand .dot { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(140deg, var(--primary), #4a73e0); color: #fff; display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; }
+        .hero-brand b { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+        .hero-brand i { font-style: normal; font-size: 0.78rem; color: var(--text-mute); font-weight: 600; }
+        .start-card .subtitle { position: relative; z-index: 1; color: var(--orange-hover); font-weight: 800; margin-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem; }
+        .start-card h2 { position: relative; z-index: 1; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 1rem; color: var(--text); }
+        .start-card h2 em { font-style: normal; background: linear-gradient(100deg, var(--primary) 10%, #5b84ee 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        :root[data-theme="dark"] .start-card h2 em { background: linear-gradient(100deg, #8ea6e6, #b8c8f5); -webkit-background-clip: text; background-clip: text; }
+        .hero-lead { position: relative; z-index: 1; color: var(--text-soft); font-size: clamp(1rem, 2.6vw, 1.15rem); max-width: 34rem; margin: 0 auto 0.7rem; font-weight: 500; }
+        .start-card p { position: relative; z-index: 1; color: var(--text-mute); margin: 0 auto 1.8rem; font-size: 0.98rem; max-width: 34rem; }
+
+        .info-badges { position: relative; z-index: 1; display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .badge { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--surface-2); border: 1px solid var(--line); padding: 0.5rem 0.95rem; border-radius: var(--radius-full); font-size: 0.86rem; font-weight: 600; color: var(--text-soft); transition: var(--transition); }
+        .badge svg { width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; }
+        :root[data-theme="dark"] .badge svg { color: var(--primary-300); }
+        .badge:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+
+        /* ---------- BUTTONS ---------- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 52px;
+            padding: 0.85rem 1.7rem; border-radius: var(--radius-md); font-size: 1rem; font-weight: 700; letter-spacing: -0.005em;
+            cursor: pointer; border: 1px solid transparent; transition: var(--transition); text-decoration: none;
+            user-select: none; -webkit-tap-highlight-color: transparent; text-align: center; position: relative; overflow: hidden;
+        }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.25s var(--ease); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn:active:not(:disabled) { transform: scale(0.98); }
+        .btn-primary { background: linear-gradient(180deg, #3764d4 0%, var(--primary) 100%); color: #fff; box-shadow: 0 10px 22px -10px rgba(42, 82, 190, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 16px 28px -10px rgba(42, 82, 190, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+        .btn-primary:hover:not(:disabled) svg.arrow { transform: translateX(3px); }
+        .btn-orange { background: linear-gradient(180deg, #ffb52e 0%, var(--orange) 100%); color: #2a1a00; box-shadow: 0 10px 22px -10px rgba(255, 162, 3, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+        .btn-orange:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 16px 28px -10px rgba(255, 162, 3, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+        .btn-orange:hover:not(:disabled) svg.arrow { transform: translateX(3px); }
+        .btn-outline { background: transparent; color: var(--text-soft); border: 1.5px solid var(--line); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--line-strong); color: var(--text); background: var(--surface-2); transform: translateY(-2px); }
+        .btn-primary::after, .btn-orange::after {
+            content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg) translate3d(-120%, 0, 0); transition: transform 0.7s var(--ease);
+        }
+        .btn-primary:hover:not(:disabled)::after, .btn-orange:hover:not(:disabled)::after { transform: skewX(-20deg) translate3d(520%, 0, 0); }
+        #btn-start { font-size: 1.08rem; padding: 1rem 2.2rem; min-height: 56px; }
+
+        /* ---------- TEST UI ---------- */
+        .micro-brand { font-size: 0.7rem; font-weight: 800; color: var(--text-mute); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.7rem; }
+        .micro-brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 162, 3, 0.18); flex-shrink: 0; }
+        .micro-brand::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+        .test-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.8rem; }
+        .progress-text { font-weight: 600; color: var(--text-mute); font-size: 0.92rem; }
+        .progress-text span { display: inline-block; font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 0 0.15rem; font-variant-numeric: tabular-nums; }
+        .progress-container { width: 100%; height: 10px; background: var(--ring-track); border-radius: var(--radius-full); margin-bottom: 1.75rem; position: relative; overflow: hidden; }
+        .progress-bar {
+            height: 100%; width: 0%; border-radius: var(--radius-full); position: relative;
+            background: linear-gradient(90deg, var(--primary) 0%, #5b84ee 70%, #ffb52e 100%);
+            box-shadow: 0 0 14px rgba(42, 82, 190, 0.5);
+            transition: width 0.5s var(--ease);
+        }
+        .progress-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%); background-size: 200% 100%; animation: shimmer 2.6s linear infinite; }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        .q-stage { animation: none; }
+        .q-stage.q-anim { animation: qIn 0.3s var(--ease) both; }
+        @keyframes qIn { from { opacity: 0; transform: translate3d(22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .q-stage.q-anim.back { animation-name: qInBack; }
+        @keyframes qInBack { from { opacity: 0; transform: translate3d(-22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+        .question-text { font-size: clamp(1.25rem, 4.2vw, 1.6rem); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.6rem; color: var(--text); overflow-wrap: anywhere; }
+
+        .options-grid { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.75rem; counter-reset: opt; }
+        .option-label {
+            position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 60px; padding: 0.85rem 3.4rem 0.85rem 0.9rem;
+            border: 1.5px solid var(--line); border-radius: var(--radius-md); cursor: pointer; background: var(--surface-2);
+            transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+            counter-increment: opt; -webkit-tap-highlight-color: transparent;
+        }
+        .option-label::before {
+            content: counter(opt, upper-alpha); flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+            font-size: 0.85rem; font-weight: 800; color: var(--text-soft); background: var(--surface); border: 1px solid var(--line);
+            transition: var(--transition);
+        }
+        .option-label::after {
+            content: ""; position: absolute; right: 1rem; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%;
+            border: 2px solid var(--gray-300); background: transparent center / 14px 14px no-repeat; transition: var(--transition);
+        }
+        .option-label:hover { border-color: var(--line-strong); background: var(--surface-3); transform: translateY(-2px) scale(1.01); box-shadow: var(--shadow-md); }
+        .option-label:hover::before { border-color: var(--line-strong); color: var(--primary); }
+        .option-label:active { transform: scale(0.99); }
+        .option-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+        .option-text { font-size: 1.05rem; color: var(--text); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+        .option-input:checked + .option-text { color: var(--primary); }
+        :root[data-theme="dark"] .option-input:checked + .option-text { color: #fff; }
+        .option-label.selected {
+            border-color: var(--primary); background: linear-gradient(180deg, var(--surface-3), var(--surface-2));
+            box-shadow: var(--glow), var(--shadow-md); animation: selectPop 0.3s var(--ease);
+        }
+        :root[data-theme="dark"] .option-label.selected { border-color: var(--primary-300); }
+        .option-label.selected::before { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .option-label.selected::after {
+            background-color: var(--primary); border-color: var(--primary);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+            animation: checkPop 0.32s var(--ease);
+        }
+        .option-label:has(.option-input:focus-visible) { outline: 3px solid rgba(42, 82, 190, 0.55); outline-offset: 2px; }
+        @keyframes selectPop { 0% { transform: scale(1); } 45% { transform: scale(1.018); } 100% { transform: scale(1); } }
+        @keyframes checkPop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+        .test-controls { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+        .test-controls .btn { min-width: 132px; }
+        .error-message { color: var(--danger); background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.22); padding: 0.65rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.25rem; display: none; animation: shake 0.4s var(--ease); }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        /* ---------- RESULT SCREEN ---------- */
+        .result-header { text-align: center; margin-bottom: 1.5rem; }
+        .result-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface-3); color: var(--primary); padding: 0.45rem 1.1rem; border-radius: var(--radius-full); font-weight: 800; font-size: 0.74rem; letter-spacing: 0.14em; border: 1px solid var(--line); }
+        :root[data-theme="dark"] .result-badge { color: var(--primary-300); }
+
+        .verdict-card {
+            position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: clamp(1.4rem, 4vw, 2.2rem); margin-bottom: 1.75rem; color: #fff;
+            box-shadow: var(--shadow-lg); display: grid; grid-template-columns: auto 1fr; gap: clamp(1.1rem, 4vw, 2rem); align-items: center;
+        }
+        .verdict-card::before { content: ""; position: absolute; width: 320px; height: 320px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%); pointer-events: none; }
+        .verdict-card::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.5px); background-size: 18px 18px; opacity: 0.5; pointer-events: none; }
+        
+        .bg-developing { background: linear-gradient(135deg, #3a4a6e 0%, var(--dark) 100%); }
+        .bg-a1plus { background: linear-gradient(135deg, #3764d4 0%, #1e3a8a 100%); }
+        .bg-ready { background: linear-gradient(135deg, #12b886 0%, #047857 100%); }
+        .bg-b1b2 { background: linear-gradient(135deg, #b45309 0%, #78350f 100%); }
+
+        .score-ring { position: relative; width: clamp(128px, 32vw, 164px); height: clamp(128px, 32vw, 164px); flex-shrink: 0; z-index: 1; }
+        .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .score-ring .trk { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 9; }
+        .score-ring .val { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 1.1s var(--ease); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)); }
+        .score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+        .score-num { font-size: clamp(2.4rem, 8vw, 3.2rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+        .score-of { font-size: 0.9rem; font-weight: 600; opacity: 0.75; margin-top: 0.3rem; }
+        .verdict-body { position: relative; z-index: 1; min-width: 0; }
+        .verdict-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.5rem; }
+        .verdict-level { font-size: clamp(1.9rem, 6.5vw, 2.8rem); font-weight: 800; margin-bottom: 0.6rem; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+        .verdict-level::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--orange); margin-top: 0.7rem; }
+        .verdict-desc { font-size: 0.98rem; opacity: 0.95; line-height: 1.55; }
+
+        .result-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+        
+        /* ---------- REVIEW SCREEN ---------- */
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .review-header h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+        .review-list { display: flex; flex-direction: column; gap: 1.25rem; max-height: 65vh; overflow-y: auto; padding-right: 0.5rem; }
+        .review-list::-webkit-scrollbar { width: 6px; }
+        .review-list::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 4px; }
+        .review-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+        
+        .review-item { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.5rem; background: var(--surface-2); transition: var(--transition); }
+        .review-item:hover { box-shadow: var(--shadow-sm); border-color: var(--line-strong); }
+        .review-item.correct { border-left: 4px solid var(--success); }
+        .review-item.incorrect { border-left: 4px solid var(--danger); }
+        
+        .review-q-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--text-mute); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+        .review-question { font-weight: 700; font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--text); line-height: 1.4; }
+        
+        .review-answers { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; font-size: 0.95rem; }
+        .answer-row { display: flex; align-items: flex-start; gap: 0.5rem; }
+        .answer-label { font-weight: 600; min-width: 140px; color: var(--text-soft); }
+        .text-success { color: var(--success); font-weight: 700; }
+        .text-danger { color: var(--danger); font-weight: 700; }
+        
+        .review-explanation { background: var(--surface-3); padding: 1rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.95rem; color: var(--text); border: 1px solid var(--line); line-height: 1.5; }
+        .review-explanation strong { color: var(--primary); font-weight: 700; margin-right: 0.25rem; }
+        :root[data-theme="dark"] .review-explanation strong { color: var(--primary-300); }
+
+        /* brand stamp */
+        .result-brand-stamp { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .stamp-logo-mark { width: 44px; height: 44px; background: linear-gradient(140deg, var(--primary), #4a73e0); color: #fff; border-radius: 13px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; margin-bottom: 0.7rem; box-shadow: 0 10px 20px -8px rgba(42, 82, 190, 0.7); }
+        .stamp-name { font-weight: 800; color: var(--text); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .stamp-handle { color: var(--text-mute); font-size: 0.88rem; font-weight: 600; margin-top: 0.15rem; }
+
+        /* ---------- FOOTER ---------- */
+        .brand-footer { position: relative; z-index: 1; padding: 1.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(1.75rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); text-align: center; border-top: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); margin-top: auto; }
+        .footer-content { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+        .footer-brand { font-weight: 800; color: var(--text); font-size: 0.92rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .footer-handle { color: var(--primary); font-size: 0.86rem; font-weight: 600; }
+        :root[data-theme="dark"] .footer-handle { color: var(--primary-300); }
+        .footer-socials { margin: 0.55rem 0 0.3rem; display: flex; justify-content: center; align-items: center; gap: 0.6rem; color: var(--text-mute); }
+        .footer-socials a { color: var(--text-soft); text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 0.3rem 0.2rem; background: linear-gradient(var(--primary), var(--primary)) no-repeat 0 100% / 0 2px; transition: background-size 0.3s var(--ease), color 0.2s ease; }
+        .footer-socials a:hover { color: var(--primary); background-size: 100% 2px; }
+        .footer-copyright { color: var(--text-mute); font-size: 0.78rem; font-weight: 500; margin-top: 0.3rem; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (min-width: 1600px) { .container { max-width: 820px; } .card { padding: 3rem; } }
+        @media (max-width: 640px) {
+            .brand-handle { display: none; }
+            .brand-name { font-size: 0.85rem; }
+            .verdict-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+            .verdict-level::after { margin-left: auto; margin-right: auto; }
+            .test-controls .btn { flex: 1; min-width: 0; padding-left: 0.9rem; padding-right: 0.9rem; }
+            .review-answers .answer-row { flex-direction: column; gap: 0.1rem; }
+            .answer-label { min-width: auto; margin-bottom: 0.1rem; }
+        }
+        @media (max-width: 360px) {
+            .card { padding: 1.1rem; }
+            .option-label { padding-right: 3rem; gap: 0.7rem; }
+            .option-label::before { width: 30px; height: 30px; }
+            .brand-mark { width: 34px; height: 34px; }
+            .social-link, .icon-btn { width: 36px; height: 36px; }
+        }
+        @media (max-height: 480px) and (orientation: landscape) {
+            main { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+            .brand-header { position: static; }
+            .options-grid { gap: 0.5rem; }
+            .option-label { min-height: 52px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+
+        /* ---- Intake form + sheet status ---- */
+        .intake-form { display: grid; gap: 0.85rem; margin: 1.25rem 0 1.5rem; text-align: left; }
+        .intake-form .field { display: grid; gap: 0.35rem; }
+        .intake-form .field > span { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+        .intake-form .field > span em { font-style: normal; color: var(--danger); }
+        .intake-form input[type="text"], .intake-form input[type="email"] {
+            width: 100%; min-height: 48px; padding: 0.7rem 0.9rem; font: inherit; font-size: 1rem;
+            color: var(--text); background: var(--surface-2); border: 1.5px solid var(--line);
+            border-radius: var(--radius-md); outline: none; box-sizing: border-box;
+        }
+        .intake-form input:focus { border-color: var(--primary); }
+        .intake-form .consent { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.9rem 1rem; font-size: 0.92rem; line-height: 1.45; color: var(--text); background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+        .intake-form .consent:has(input:checked) { border-color: var(--primary); }
+        .intake-form .consent input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: 0 0 auto; width: 24px; height: 24px; margin: 0; border: 2px solid var(--primary); border-radius: 6px; background: var(--surface); display: grid; place-content: center; cursor: pointer; }
+        .intake-form .consent input[type="checkbox"]::before { content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform 0.12s ease; background: #fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+        .intake-form .consent input[type="checkbox"]:checked { background: var(--primary); }
+        .intake-form .consent input[type="checkbox"]:checked::before { transform: scale(1); }
+        .intake-form .consent input[type="checkbox"]:focus-visible { outline: 3px solid rgba(42, 82, 190, 0.55); outline-offset: 2px; }
+        .intake-error, .sheet-status { font-size: 0.92rem; padding: 0.75rem 0.95rem; border-radius: var(--radius-md); margin: 0.5rem 0 1rem; border: 1px solid transparent; }
+        .intake-error, .sheet-status.err { color: var(--danger); background: rgba(220, 38, 38, 0.08); border-color: rgba(220, 38, 38, 0.3); }
+        .sheet-status.ok { color: var(--success); background: rgba(22, 163, 74, 0.08); border-color: rgba(22, 163, 74, 0.3); }
+        .sheet-status.warn { color: var(--warning); background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.3); }
+        .sheet-status.pending { color: var(--text-soft); background: var(--surface-2); border-color: var(--line); }
+    </style>
+    <script>
+/* Shared light/dark theme for all pages.
+   Saves the user's choice in localStorage under 'rk_theme'.
+   If the user has not chosen yet, the system preference is used (CSS handles it). */
+(function () {
+    var KEY = 'rk_theme';
+    var root = document.documentElement;
+
+    function readStored() {
+        try {
+            var v = localStorage.getItem(KEY);
+            return (v === 'light' || v === 'dark') ? v : null;
+        } catch (e) { return null; }
+    }
+    function apply(v) {
+        if (v) root.setAttribute('data-theme', v);
+        else root.removeAttribute('data-theme');
+    }
+    function effective() {
+        var a = root.getAttribute('data-theme');
+        if (a) return a;
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    // Apply before first paint (this script is loaded synchronously in <head>)
+    apply(readStored());
+
+    function bind() {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn || btn.dataset.themeBound) return;
+        btn.dataset.themeBound = '1';
+        btn.addEventListener('click', function () {
+            var next = effective() === 'dark' ? 'light' : 'dark';
+            apply(next);
+            try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked: still works for this page */ }
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+
+    // Keep other open tabs in sync
+    window.addEventListener('storage', function (e) {
+        if (e.key === KEY) apply(readStored());
+    });
+})();
+
+    </script>
+    <style>html,body{overflow-x:clip}</style>
+</head>
+<body>
+
+    <div class="bg-layer" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+    <header class="brand-header">
+        <div class="header-container">
+            <div class="brand-lockup">
+                <div class="brand-mark" aria-hidden="true">RT</div>
+                <div class="brand-identity">
+                    <div class="brand-name">RUSLAN <span>KLIUCHKA</span></div>
+                    <div class="brand-tagline" style="font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.72">English Teacher &amp; Language Educator</div>
+                    <div class="brand-handle">@ruslan_the_teacher</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/ruslan_the_teacher/" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@ruslan_the_teacher" target="_blank" rel="noopener" class="social-link" title="TikTok" aria-label="TikTok">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </a>
+                    <button type="button" id="theme-toggle" class="icon-btn" title="Тема" aria-label="Перемкнути світлу/темну тему">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></g><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <!-- START SCREEN -->
+            <div id="start-screen" class="screen active">
+                <div class="card start-card">
+                    <div class="hero-brand"><span class="dot">RT</span><b>Ruslan Kliuchka</b><i>@ruslan_the_teacher</i></div>
+                    <div class="subtitle">Diagnostic Stage 1</div>
+                    <h2>English <em>Entry Test</em></h2>
+                    <p class="hero-lead">Цей тест допоможе визначити ваш приблизний рівень та підібрати правильний маршрут для подальшої детальної діагностики.</p>
+                    
+                    <div class="info-badges">
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>35 питань</span>
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>~ 20 хвилин</span>
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Читання & Граматика</span>
+                    </div>
+
+                    <form id="intake-form" class="intake-form" novalidate autocomplete="on" onsubmit="return false;">
+                        <label class="field"><span>Ім'я <em>*</em></span>
+                            <input id="inp-name" type="text" maxlength="60" autocomplete="name" placeholder="Ваше ім'я" required></label>
+                        <label class="field"><span>Email (необов'язково)</span>
+                            <input id="inp-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+                        <label class="field"><span>Telegram (необов'язково)</span>
+                            <input id="inp-telegram" type="text" maxlength="100" autocomplete="off" placeholder="@username"></label>
+                        <label class="consent"><input id="inp-consent" type="checkbox">
+                            <span>Я погоджуюсь на обробку введених даних для складання результату тесту та зворотного зв'язку від викладача.</span></label>
+                        <input id="inp-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                            style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                    </form>
+                    <div id="intake-error" class="intake-error" role="alert" style="display:none"></div>
+
+                    <button id="btn-start" class="btn btn-primary">
+                        Почати тест
+                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TEST SCREEN -->
+            <div id="test-screen" class="screen">
+                <div class="card">
+                    <div class="micro-brand">RUSLAN KLIUCHKA &bull; ENTRY TEST</div>
+
+                    <div class="test-header">
+                        <div class="progress-text">Питання <span id="current-q-num">1</span> із 35</div>
+                    </div>
+                    
+                    <div class="progress-container" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="35">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+
+                    <div id="q-stage" class="q-stage">
+                        <div id="error-msg" class="error-message" role="alert">Будь ласка, оберіть варіант відповіді перед тим, як продовжити.</div>
+
+                        <div id="question-text" class="question-text">Завантаження питання...</div>
+
+                        <div id="options-container" class="options-grid" role="radiogroup">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="test-controls">
+                        <button id="btn-prev" class="btn btn-outline" disabled>Назад</button>
+                        <button id="btn-next" class="btn btn-primary">Далі</button>
+                        <button id="btn-finish" class="btn btn-orange" style="display: none;">Завершити тест</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT SCREEN -->
+            <div id="result-screen" class="screen">
+                <div class="card">
+                    <div class="result-header">
+                        <div class="result-badge">ТЕСТ ЗАВЕРШЕНО 🎯</div>
+                    </div>
+
+                    <p id="praise-msg" class="praise-msg" aria-live="polite" style="margin:0 0 .9rem;font-size:1.05rem;font-weight:600;line-height:1.5;color:var(--text)"></p>
+                    <div id="verdict-card" class="verdict-card bg-a1plus">
+                        <div class="score-ring" aria-hidden="true">
+                            <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"></circle><circle id="score-ring-val" class="val" cx="60" cy="60" r="54"></circle></svg>
+                            <div class="score-center"><span class="score-num" id="final-score">0</span><span class="score-of">/ <span id="score-total">35</span></span></div>
+                        </div>
+                        <div class="verdict-body">
+                            <div class="verdict-kicker">Орієнтовний діапазон</div>
+                            <div id="verdict-level" class="verdict-level">A1 Route</div>
+                            <div id="verdict-desc" class="verdict-desc">Ваш результат показує, що зараз вам краще почати з діагностики рівня A1.</div>
+                        </div>
+                    </div>
+
+                    <div id="sheet-status" class="sheet-status pending" style="display:none;margin-top:1.5rem" role="status"></div>
+
+                    <div class="result-actions" style="margin-top: 2rem;">
+                        <a id="btn-next-step" href="#" class="btn btn-primary" style="min-height: 58px; font-size: 1.04rem;">
+                            Почати діагностику <span id="btn-route-name" style="margin-left: 0.3rem; margin-right: 0.3rem;">A1</span>
+                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/ruslan_the_teacher/" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:.6rem;min-height:58px">Почати навчання з Русланом</a>
+                        <button id="btn-review" class="btn btn-outline" style="margin-top: 0.5rem;">Переглянути мої відповіді</button>
+                        <button id="btn-restart" class="btn btn-outline" style="border: none;">Пройти тест знову</button>
+                    </div>
+
+                    <!-- BRAND STAMP -->
+                    <div class="result-brand-stamp">
+                        <div class="stamp-logo-mark">RT</div>
+                        <div class="stamp-name">Ruslan Kliuchka</div>
+                        <div class="stamp-handle">@ruslan_the_teacher</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- REVIEW SCREEN -->
+            <div id="review-screen" class="screen">
+                <div class="card">
+                    <div class="review-header">
+                        <h2>Ваші відповіді</h2>
+                        <button id="btn-close-review" class="btn btn-outline" style="padding: 0.5rem 1rem; min-height: 40px; font-size: 0.9rem;">Закрити</button>
+                    </div>
+                    
+                    <div id="review-list" class="review-list">
+                        <!-- Review items injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- BRANDED FOOTER -->
+    <footer class="brand-footer">
+        <div class="footer-content">
+            <div class="footer-brand">Ruslan Kliuchka</div>
+            <div class="footer-handle">@ruslan_the_teacher</div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/ruslan_the_teacher" target="_blank" rel="noopener">Instagram</a> &middot; 
+                <a href="https://www.tiktok.com/@ruslan_the_teacher" target="_blank" rel="noopener">TikTok</a>
+            </div>
+            <div class="footer-copyright">&copy; 2026 Ruslan Kliuchka. Усі права захищено.</div>
+        </div>
+    </footer>
+<script>
+// storage-manager.js
+// Ruslan The Teacher — менеджер даних (мульти-студентська версія, schema v2)
+// Сумісність: зберігає старі методи v1 і працює з активним студентом.
+
+"use strict";
+
+(function (global) {
+    const LEGACY_KEY = 'english_placement_progress';          // v1, лишається як є (резерв)
+    const LEGACY_BACKUP_KEY = 'english_placement_progress_backup_pre_v2';
+    const STORE_KEY = 'rt_students_v2';
+    const ACTIVE_KEY = 'rt_active_student_v2';
+    const MIGRATION_META_KEY = 'rt_migration_v2_meta';
+    const SCHEMA_STUDENT = 1;     // схема запису студента (як у v1)
+    const SCHEMA_STORE = 2;       // схема всього сховища
+
+    const ERR = {
+        NO_STORAGE: 'NO_STORAGE',
+        CORRUPT: 'CORRUPT_DATA',
+        NO_ACTIVE: 'NO_ACTIVE_STUDENT',
+        NOT_FOUND: 'STUDENT_NOT_FOUND',
+        INVALID: 'INVALID_DATA',
+        WRITE: 'WRITE_FAILED',
+        CONFLICT: 'ID_CONFLICT'
+    };
+
+    function fail(code, message, extra) {
+        return Object.assign({ success: false, code: code, error: message }, extra || {});
+    }
+
+    function generateUUID() {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    }
+
+    function nowISO() { return new Date().toISOString(); }
+
+    // --- низькорівневе читання/запис ---
+
+    function storageAvailable() {
+        // Лише читання: помилка запису (квота) — окремий випадок, не «немає сховища»
+        try { localStorage.getItem(STORE_KEY); return true; }
+        catch (e) { return false; }
+    }
+
+    function fingerprint(str) {
+        let h = 5381;
+        for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+        return (h >>> 0).toString(16) + ':' + str.length;
+    }
+
+    // Повертає {ok:true, raw, value} або {ok:false, raw, code}
+    function readKey(key) {
+        let raw;
+        try { raw = localStorage.getItem(key); }
+        catch (e) { return { ok: false, code: ERR.NO_STORAGE, raw: null }; }
+        if (raw === null) return { ok: true, raw: null, value: null };
+        try { return { ok: true, raw: raw, value: JSON.parse(raw) }; }
+        catch (e) { return { ok: false, code: ERR.CORRUPT, raw: raw }; }
+    }
+
+    function writeKey(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (e) { return false; }
+    }
+
+    // Зберегти сирий рядок у окремий ключ перед небезпечною операцією
+    function preserveRaw(key, raw) {
+        if (raw === null || raw === undefined) return true;
+        try { localStorage.setItem(key, raw); return true; }
+        catch (e) { return false; }
+    }
+
+    // --- валідація ---
+
+    function validateStudent(s) {
+        if (!s || typeof s !== 'object') return false;
+        if (s.schemaVersion !== SCHEMA_STUDENT) return false;
+        if (!s.profile || typeof s.profile.studentId !== 'string' || !s.profile.studentId) return false;
+        if (!s.history || !Array.isArray(s.history.entryTests) || !Array.isArray(s.history.placements)) return false;
+        return true;
+    }
+
+    function validateStore(store) {
+        if (!store || typeof store !== 'object') return false;
+        if (store.schemaVersion !== SCHEMA_STORE) return false;
+        if (!store.students || typeof store.students !== 'object' || Array.isArray(store.students)) return false;
+        return Object.keys(store.students).every(id => validateStudent(store.students[id]) && store.students[id].profile.studentId === id);
+    }
+
+    function emptyStudent(displayName, id) {
+        return {
+            schemaVersion: SCHEMA_STUDENT,
+            profile: { studentId: id || generateUUID(), displayName: displayName || 'Студент', createdAt: nowISO() },
+            status: { recommendedLevel: null, confirmedLevel: null, lastActive: nowISO() },
+            history: { entryTests: [], placements: [] }
+        };
+    }
+
+    // --- читання сховища v2 ---
+
+    // Повертає {ok:true, store} або помилку. Ніколи не підміняє пошкоджені дані порожніми.
+    function loadStore() {
+        if (!storageAvailable()) return fail(ERR.NO_STORAGE, 'localStorage недоступний. Перевірте налаштування приватності браузера.');
+        const r = readKey(STORE_KEY);
+        if (!r.ok) {
+            if (r.code === ERR.CORRUPT) {
+                const backupKey = STORE_KEY + '_corrupt_' + Date.now();
+                preserveRaw(backupKey, r.raw);
+                return fail(ERR.CORRUPT, 'Дані сховища пошкоджені. Оригінал збережено у ' + backupKey + '.', { backupKey: backupKey });
+            }
+            return fail(r.code, 'Помилка читання сховища.');
+        }
+        if (r.value === null) return { ok: true, store: { schemaVersion: SCHEMA_STORE, students: {} }, isNew: true };
+        if (!validateStore(r.value)) {
+            const backupKey = STORE_KEY + '_invalid_' + Date.now();
+            preserveRaw(backupKey, r.raw);
+            return fail(ERR.INVALID, 'Структура даних некоректна. Оригінал збережено у ' + backupKey + '.', { backupKey: backupKey });
+        }
+        return { ok: true, store: r.value, isNew: false };
+    }
+
+    function saveStore(store) {
+        return writeKey(STORE_KEY, store)
+            ? { ok: true }
+            : fail(ERR.WRITE, 'Не вдалося записати дані. Перевірте місце в сховищі браузера.');
+    }
+
+    function getActiveId(store) {
+        const r = readKey(ACTIVE_KEY);
+        if (!r.ok) return null;
+        const id = r.value;
+        return (typeof id === 'string' && store.students[id]) ? id : null;
+    }
+
+    // --- міграція v1 → v2 (ідемпотентна) ---
+
+    function migrateFromV1(store) {
+        const legacy = readKey(LEGACY_KEY);
+        if (!legacy.ok) return { ok: false, error: fail(legacy.code, 'Старі дані пошкоджені. Міграцію зупинено, дані не змінено.') };
+        if (legacy.value === null) return { ok: true, migrated: false };
+
+        // ідемпотентність: та сама версія старих даних уже перенесена — не переносимо знову
+        const fp = fingerprint(legacy.raw);
+        const meta = readKey(MIGRATION_META_KEY);
+        if (meta.ok && meta.value && meta.value.fingerprint === fp) {
+            return { ok: true, migrated: false, studentId: meta.value.studentId };
+        }
+
+        const v = legacy.value;
+        const isV1 = v && v.schemaVersion === SCHEMA_STUDENT && validateStudent(v);
+        const isLegacyOld = v && !v.schemaVersion && (v.entryTest || v.placementA1 || v.placementA2 || v.placementB1 || v.placementB2 || v.placementC1);
+        if (!isV1 && !isLegacyOld) {
+            return { ok: false, error: fail(ERR.INVALID, 'Старі дані мають невідомий формат. Міграцію зупинено, дані не змінено.') };
+        }
+        if (!preserveRaw(LEGACY_BACKUP_KEY, legacy.raw)) {
+            return { ok: false, error: fail(ERR.WRITE, 'Не вдалося створити резервну копію перед міграцією.') };
+        }
+
+        let student;
+        if (isV1) {
+            student = JSON.parse(JSON.stringify(v));
+        } else {
+            student = emptyStudent('Imported Student');
+            if (v.entryTest && typeof v.entryTest === 'object') {
+                student.history.entryTests.push({
+                    attemptId: 1, uuid: generateUUID(), date: v.entryTest.completedAt || nowISO(),
+                    score: v.entryTest.score || 0, total: v.entryTest.total || 35,
+                    recommendedRoute: v.entryTest.route || 'Unknown', stats: v.entryTest.stats || {},
+                    rawAnswers: v.entryTest.answers || {}
+                });
+                student.status.recommendedLevel = v.entryTest.route || null;
+            }
+            ['A1', 'A2', 'B1', 'B2', 'C1'].forEach(lv => {
+                const p = v['placement' + lv];
+                if (p && typeof p === 'object') {
+                    student.history.placements.push({
+                        attemptId: student.history.placements.length + 1, uuid: generateUUID(),
+                        testLevel: lv, date: p.completedAt || nowISO(), score: p.score || 0, total: p.total || 30,
+                        resultLevel: p.result || 'Unknown', skills: p.skills || {}, topicPerformance: p.topicPerformance || {},
+                        strengths: p.strengths || [], weaknesses: p.weaknesses || [], learningPlan: p.learningPlan || null,
+                        answers: {}
+                    });
+                    student.status.confirmedLevel = p.result || student.status.confirmedLevel;
+                }
+            });
+        }
+
+        if (store.students[student.profile.studentId]) {
+            writeKey(MIGRATION_META_KEY, { fingerprint: fp, studentId: student.profile.studentId, at: nowISO() });
+            return { ok: true, migrated: false, studentId: student.profile.studentId };
+        }
+        store.students[student.profile.studentId] = student;
+        // мітку пишемо разом зі сховищем у openStore (після успішного saveStore)
+        store._pendingMigrationMeta = { fingerprint: fp, studentId: student.profile.studentId, at: nowISO() };
+        return { ok: true, migrated: true, studentId: student.profile.studentId };
+    }
+
+    // Головна точка входу: гарантує, що сховище прочитане і стару версію перенесено
+    function openStore() {
+        const loaded = loadStore();
+        if (!loaded.ok) return loaded;
+        const store = loaded.store;
+        const mig = migrateFromV1(store);
+        if (!mig.ok) return mig.error;
+        const pending = store._pendingMigrationMeta;
+        delete store._pendingMigrationMeta;
+        if (mig.migrated || loaded.isNew) {
+            const saved = saveStore(store);
+            if (!saved.ok) return saved;
+            if (pending) writeKey(MIGRATION_META_KEY, pending);
+        }
+        return { ok: true, store: store };
+    }
+
+    // --- ПУБЛІЧНИЙ API ---
+
+    const RTStorageManager = {
+
+        // ---- сховище ----
+        getStorageStatus: function () {
+            return storageAvailable() ? { isAvailable: true, error: null }
+                : { isAvailable: false, error: 'localStorage недоступний. Перевірте налаштування приватності браузера.' };
+        },
+
+        // ---- студенти ----
+        listStudents: function () {
+            const o = openStore(); if (!o.success && o.ok !== true) return o;
+            const store = o.store;
+            const active = getActiveId(store);
+            const list = Object.keys(store.students).map(id => {
+                const s = store.students[id];
+                return {
+                    studentId: id, displayName: s.profile.displayName, createdAt: s.profile.createdAt,
+                    lastActive: s.status.lastActive, isActive: id === active,
+                    entryCount: s.history.entryTests.length, placementCount: s.history.placements.length
+                };
+            });
+            return { success: true, data: list };
+        },
+
+        createStudent: function (displayName) {
+            const o = openStore(); if (o.ok !== true) return o;
+            const name = (typeof displayName === 'string' && displayName.trim()) ? displayName.trim().substring(0, 50) : 'Студент';
+            const student = emptyStudent(name);
+            o.store.students[student.profile.studentId] = student;
+            const saved = saveStore(o.store);
+            if (!saved.ok) return saved;
+            return { success: true, data: student };
+        },
+
+        getStudent: function (studentId) {
+            const o = openStore(); if (o.ok !== true) return o;
+            const s = o.store.students[studentId];
+            return s ? { success: true, data: s } : fail(ERR.NOT_FOUND, 'Студента з таким ID не знайдено.');
+        },
+
+        selectStudent: function (studentId) {
+            const o = openStore(); if (o.ok !== true) return o;
+            if (!o.store.students[studentId]) return fail(ERR.NOT_FOUND, 'Студента з таким ID не знайдено. Активного студента не змінено.');
+            return writeKey(ACTIVE_KEY, studentId)
+                ? { success: true, studentId: studentId }
+                : fail(ERR.WRITE, 'Не вдалося зберегти вибір студента.');
+        },
+
+        getActiveStudentId: function () {
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = getActiveId(o.store);
+            return id ? { success: true, studentId: id } : fail(ERR.NO_ACTIVE, 'Студента не вибрано.');
+        },
+
+        updateStudent: function (updates) {
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = getActiveId(o.store);
+            if (!id) return fail(ERR.NO_ACTIVE, 'Студента не вибрано.');
+            const s = o.store.students[id];
+            if (updates && typeof updates.displayName === 'string' && updates.displayName.trim()) {
+                s.profile.displayName = updates.displayName.trim().substring(0, 50);
+            }
+            s.status.lastActive = nowISO();
+            const saved = saveStore(o.store);
+            return saved.ok ? { success: true, data: s } : saved;
+        },
+
+        // ---- активний студент (сумісні з v1 методи) ----
+        getProfile: function () {
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = getActiveId(o.store);
+            if (!id) return fail(ERR.NO_ACTIVE, 'Студента не вибрано.');
+            return { success: true, data: o.store.students[id] };
+        },
+
+        createProfile: function (displayName) {
+            // Сумісність: створює студента і робить його активним, якщо активного немає.
+            const created = this.createStudent(displayName);
+            if (!created.success) return created;
+            const o = openStore();
+            if (o.ok !== true) return o;
+            if (!getActiveId(o.store)) this.selectStudent(created.data.profile.studentId);
+            return created;
+        },
+
+        addEntryAttempt: function (testResult) {
+            if (!testResult || typeof testResult !== 'object') return fail(ERR.INVALID, 'Некоректні дані тесту.');
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = getActiveId(o.store);
+            if (!id) return fail(ERR.NO_ACTIVE, 'Студента не вибрано. Результат не збережено.');
+            const s = o.store.students[id];
+            const attempt = {
+                attemptId: s.history.entryTests.length + 1, uuid: generateUUID(), date: nowISO(),
+                score: testResult.score || 0, total: testResult.total || 35,
+                recommendedRoute: testResult.route || testResult.recommendedRoute || 'Unknown', stats: testResult.stats || {},
+                rawAnswers: testResult.answers || {}
+            };
+            s.history.entryTests.push(attempt);
+            s.status.recommendedLevel = attempt.recommendedRoute;
+            s.status.lastActive = nowISO();
+            const saved = saveStore(o.store);
+            return saved.ok ? { success: true, attemptId: attempt.attemptId, data: attempt } : saved;
+        },
+
+        addPlacementAttempt: function (testLevel, testResult) {
+            if (!testLevel || !testResult || typeof testResult !== 'object') return fail(ERR.INVALID, 'Некоректні дані тесту.');
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = getActiveId(o.store);
+            if (!id) return fail(ERR.NO_ACTIVE, 'Студента не вибрано. Результат не збережено.');
+            const s = o.store.students[id];
+            const attempt = {
+                attemptId: s.history.placements.length + 1, uuid: generateUUID(),
+                testLevel: String(testLevel).toUpperCase(), date: nowISO(),
+                score: testResult.score || 0, total: testResult.total || 30,
+                resultLevel: testResult.result || testResult.resultLevel || 'Unknown', skills: testResult.skills || {},
+                topicPerformance: testResult.topicPerformance || {}, strengths: testResult.strengths || [],
+                weaknesses: testResult.weaknesses || [], learningPlan: testResult.learningPlan || null,
+                answers: testResult.answers || {}
+            };
+            s.history.placements.push(attempt);
+            s.status.confirmedLevel = attempt.resultLevel;
+            s.status.lastActive = nowISO();
+            const saved = saveStore(o.store);
+            return saved.ok ? { success: true, attemptId: attempt.attemptId, data: attempt } : saved;
+        },
+
+        getHistory: function () {
+            const p = this.getProfile();
+            return p.success ? { success: true, data: p.data.history } : p;
+        },
+
+        getLatestAttempt: function (type, specificLevel) {
+            const h = this.getHistory();
+            if (!h.success) return h;
+            const hist = h.data;
+            if (type === 'entry') {
+                return { success: true, data: hist.entryTests.length ? hist.entryTests[hist.entryTests.length - 1] : null };
+            }
+            if (type === 'placement') {
+                const list = specificLevel ? hist.placements.filter(p => p.testLevel === String(specificLevel).toUpperCase()) : hist.placements;
+                return { success: true, data: list.length ? list[list.length - 1] : null };
+            }
+            return fail(ERR.INVALID, 'Невідомий тип тесту.');
+        },
+
+        // ---- експорт / імпорт (один студент) ----
+        exportStudent: function (studentId) {
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = studentId || getActiveId(o.store);
+            if (!id) return fail(ERR.NO_ACTIVE, 'Студента не вибрано.');
+            const s = o.store.students[id];
+            if (!s) return fail(ERR.NOT_FOUND, 'Студента з таким ID не знайдено.');
+            return { success: true, data: JSON.stringify(s, null, 2) };
+        },
+
+        exportProfile: function () {
+            return this.exportStudent();
+        },
+
+        importStudent: function (jsonString, policy) {
+            policy = policy || 'reject';
+            let parsed;
+            try { parsed = JSON.parse(jsonString); }
+            catch (e) { return fail(ERR.INVALID, 'Невалідний JSON у файлі імпорту.'); }
+            if (!validateStudent(parsed)) return fail(ERR.INVALID, 'Недійсний формат файлу імпорту.');
+
+            const o = openStore(); if (o.ok !== true) return o;
+            const id = parsed.profile.studentId;
+            if (o.store.students[id]) {
+                if (policy !== 'overwrite') {
+                    return fail(ERR.CONFLICT, 'Студент із таким ID вже є. Імпорт скасовано, дані не змінено.');
+                }
+                // перед перезаписом зберігаємо поточний запис
+                const backupKey = 'rt_student_backup_' + id + '_' + Date.now();
+                if (!preserveRaw(backupKey, JSON.stringify(o.store.students[id]))) {
+                    return fail(ERR.WRITE, 'Не вдалося створити резервну копію перед імпортом.');
+                }
+            }
+            o.store.students[id] = parsed;
+            const saved = saveStore(o.store);
+            return saved.ok ? { success: true, studentId: id } : saved;
+        },
+
+        importProfile: function (jsonString, policy) {
+            return this.importStudent(jsonString, policy);
+        },
+
+        validateProfile: function (data) {
+            return { isValid: validateStudent(data), isLegacy: false };
+        },
+
+        migrateLegacyData: function () {
+            const o = openStore();
+            if (o.ok !== true) return o;
+            return { success: true, message: 'Міграцію виконано або не потрібна.' };
+        }
+    };
+
+    global.RTStorageManager = RTStorageManager;
+
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // 1. DATA (35 Questions explicitly mapped to CEFR logic)
+            const questions = [
+                // A1 Range (1-8)
+                { id: 1, level: "A1", skill: "grammar", question: "Hello, I ___ from Ukraine.", options: ["am", "is", "are", "be"], correct: 0, explanation: "We use 'am' with the pronoun 'I' (I am)." },
+                { id: 2, level: "A1", skill: "grammar", question: "___ you got any brothers or sisters?", options: ["Do", "Are", "Have", "Has"], correct: 2, explanation: "The structure is 'Have you got...?' for possession." },
+                { id: 3, level: "A1", skill: "vocabulary", question: "What time do you usually ___ up in the morning?", options: ["wake", "get", "stand", "go"], correct: 1, explanation: "'Get up' is the standard phrasal verb for leaving your bed." },
+                { id: 4, level: "A1", skill: "grammar", question: "My sister ___ in a hospital. She is a nurse.", options: ["work", "working", "works", "is work"], correct: 2, explanation: "We add '-s' to verbs in Present Simple for he/she/it (she works)." },
+                { id: 5, level: "A1", skill: "grammar", question: "___ a big supermarket near my house.", options: ["It is", "There is", "There are", "Is"], correct: 1, explanation: "We use 'There is' to say that a singular thing exists." },
+                { id: 6, level: "A1", skill: "grammar", question: "Sorry, I ___ speak Spanish.", options: ["don't can", "not can", "can't", "doesn't can"], correct: 2, explanation: "The negative of 'can' is 'cannot' or 'can't'." },
+                { id: 7, level: "A1", skill: "vocabulary", question: "Our English lesson is ___ Tuesday.", options: ["in", "on", "at", "by"], correct: 1, explanation: "We use the preposition 'on' with days of the week." },
+                { id: 8, level: "A1", skill: "functional", question: "How ___ is this t-shirt?", options: ["many", "much", "price", "cost"], correct: 1, explanation: "We ask 'How much?' to find out the price of something." },
+                
+                // A2 Range (9-15)
+                { id: 9, level: "A2", skill: "grammar", question: "Where ___ you go last weekend?", options: ["do", "was", "did", "were"], correct: 2, explanation: "'Did' is the auxiliary verb for questions in Past Simple." },
+                { id: 10, level: "A2", skill: "grammar", question: "I think travelling by train is ___ than travelling by bus.", options: ["comfortable", "more comfortable", "most comfortable", "comfortabler"], correct: 1, explanation: "For long adjectives (comfortable), we use 'more' to form the comparative." },
+                { id: 11, level: "A2", skill: "grammar", question: "We don't have ___ milk left for the coffee.", options: ["some", "any", "no", "many"], correct: 1, explanation: "We use 'any' in negative sentences with uncountable nouns." },
+                { id: 12, level: "A2", skill: "vocabulary", question: "I need to buy a return ___ to London, please.", options: ["paper", "travel", "journey", "ticket"], correct: 3, explanation: "A 'return ticket' is a ticket for a journey to a place and back." },
+                { id: 13, level: "A2", skill: "grammar", question: "Please be quiet! The baby ___.", options: ["sleeps", "is sleeping", "sleep", "slept"], correct: 1, explanation: "We use Present Continuous (is sleeping) for actions happening right now." },
+                { id: 14, level: "A2", skill: "grammar", question: "Look at those dark clouds. It ___ rain.", options: ["will", "is going to", "going to", "would"], correct: 1, explanation: "We use 'is going to' for predictions based on present evidence (dark clouds)." },
+                { id: 15, level: "A2", skill: "grammar", question: "You ___ wear a uniform at our school. It's the rule.", options: ["must", "should", "can", "might"], correct: 0, explanation: "'Must' expresses strong obligation or a rule." },
+
+                // B1 Range (16-25)
+                { id: 16, level: "B1", skill: "grammar", question: "___ to London before?", options: ["Did you ever go", "Are you ever been", "Have you ever been", "Do you ever go"], correct: 2, explanation: "We use Present Perfect (Have you ever been) for life experiences up to now." },
+                { id: 17, level: "B1", skill: "grammar", question: "While I ___ to work, I saw an accident.", options: ["was driving", "drove", "drive", "am driving"], correct: 0, explanation: "Past Continuous (was driving) describes a background action in the past interrupted by a shorter action." },
+                { id: 18, level: "B1", skill: "grammar", question: "If it rains tomorrow, we ___ at home.", options: ["stay", "will stay", "stayed", "would stay"], correct: 1, explanation: "First conditional structure: If + Present Simple, will + base verb." },
+                { id: 19, level: "B1", skill: "grammar", question: "The Harry Potter books ___ by J.K. Rowling.", options: ["wrote", "are writing", "were written", "was written"], correct: 2, explanation: "Past Simple Passive: were + past participle (plural subject 'books')." },
+                { id: 20, level: "B1", skill: "vocabulary", question: "I can't hear the music. Can you turn it ___?", options: ["on", "out", "over", "up"], correct: 3, explanation: "The phrasal verb 'turn up' means to increase the volume." },
+                { id: 21, level: "B1", skill: "vocabulary", question: "She is trying to ___ a decision about her future career.", options: ["do", "make", "take", "get"], correct: 1, explanation: "'Make a decision' is a strong collocation in English." },
+                { id: 22, level: "B1", skill: "grammar", question: "I really enjoy ___ new languages.", options: ["learning", "to learn", "learn", "learned"], correct: 0, explanation: "The verb 'enjoy' is followed by the gerund (verb + -ing)." },
+                { id: 23, level: "B1", skill: "grammar", question: "He's been working for 12 hours. He ___ be exhausted.", options: ["can", "ought", "must", "should"], correct: 2, explanation: "'Must' is used for strong logical deductions in the present." },
+                { id: 24, level: "B1", skill: "grammar", question: "If I were you, I ___ to the doctor.", options: ["will go", "go", "would go", "went"], correct: 2, explanation: "Second conditional for advice: If I were you, I would + verb." },
+                { id: 25, level: "B1", skill: "grammar", question: "She told me that she ___ busy.", options: ["is", "was", "has been", "will be"], correct: 1, explanation: "In reported speech, present tenses shift to past tenses ('I am busy' -> 'she was busy')." },
+
+                // B2 Range (26-35)
+                { id: 26, level: "B2", skill: "grammar", question: "If I had known you were in town, I ___ you to dinner.", options: ["would invite", "will invite", "would have invited", "had invited"], correct: 2, explanation: "Third conditional structure: If + Past Perfect, would have + past participle." },
+                { id: 27, level: "B2", skill: "grammar", question: "The new bridge is expected ___ next year.", options: ["to complete", "completing", "to be completed", "will be completed"], correct: 2, explanation: "Passive infinitive (to be + past participle) follows 'is expected'." },
+                { id: 28, level: "B2", skill: "vocabulary", question: "Despite his lack of experience, he ___ to solve the complex problem.", options: ["succeeded", "managed", "achieved", "fulfilled"], correct: 1, explanation: "'Manage to do something' means to succeed in doing something difficult." },
+                { id: 29, level: "B2", skill: "grammar", question: "The company, ___ CEO recently resigned, is facing financial difficulties.", options: ["which", "who", "whose", "that"], correct: 2, explanation: "'Whose' is a relative pronoun used to show possession." },
+                { id: 30, level: "B2", skill: "vocabulary", question: "___ the heavy rain, the football match was not cancelled.", options: ["Although", "Despite", "However", "In spite"], correct: 1, explanation: "'Despite' is followed by a noun phrase (the heavy rain). 'Although' requires a full clause." },
+                { id: 31, level: "B2", skill: "grammar", question: "By this time next year, I ___ my university degree.", options: ["will finish", "am finishing", "will have finished", "have finished"], correct: 2, explanation: "Future Perfect (will have + past participle) is used for actions completed before a future point." },
+                { id: 32, level: "B2", skill: "vocabulary", question: "The meeting was called ___ because the manager was ill.", options: ["out", "off", "away", "down"], correct: 1, explanation: "The phrasal verb 'call off' means to cancel an event." },
+                { id: 33, level: "B2", skill: "grammar", question: "Rarely ___ such a brilliant performance.", options: ["I have seen", "have I seen", "I saw", "did I see"], correct: 1, explanation: "When negative adverbs (Rarely) start a sentence, subject-auxiliary inversion is required." },
+                { id: 34, level: "B2", skill: "grammar", question: "He stopped ___ a coffee on his way to work.", options: ["to buy", "buying", "for buy", "buy"], correct: 0, explanation: "'Stop to do something' means stopping one action in order to do another." },
+                { id: 35, level: "B2", skill: "vocabulary", question: "We need to take all these factors into ___ before making a final decision.", options: ["thought", "mind", "account", "reason"], correct: 2, explanation: "'Take into account' is a fixed collocation meaning to consider something." }
+            ];
+
+            // 2. STATE MANAGEMENT
+            let state = {
+                currentIndex: 0,
+                answers: {}, 
+                score: 0,
+                completed: false
+            };
+
+            const totalQuestions = questions.length;
+            const ROUTE_THRESHOLDS = { A1: 9, A2: 15, B1: 25 }; // B2: вище 25
+            const ROUTES = {
+                A1: "placement-a1.html",
+                A2: "placement-a2.html",
+                B1: "placement-b1.html",
+                B2: "placement-b2.html"
+            };
+
+            // 3. DOM ELEMENTS
+            const dom = {
+                screens: {
+                    start: document.getElementById('start-screen'),
+                    test: document.getElementById('test-screen'),
+                    result: document.getElementById('result-screen'),
+                    review: document.getElementById('review-screen')
+                },
+                buttons: {
+                    start: document.getElementById('btn-start'),
+                    prev: document.getElementById('btn-prev'),
+                    next: document.getElementById('btn-next'),
+                    finish: document.getElementById('btn-finish'),
+                    review: document.getElementById('btn-review'),
+                    closeReview: document.getElementById('btn-close-review'),
+                    restart: document.getElementById('btn-restart'),
+                    nextStep: document.getElementById('btn-next-step')
+                },
+                ui: {
+            qNum: document.getElementById('current-q-num'),
+            progress: document.getElementById('progress-bar'),
+            qText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            errorMsg: document.getElementById('error-msg'),
+            finalScore: document.getElementById('final-score'),
+            verdictCard: document.getElementById('verdict-card'),
+            resultLevel: document.getElementById('verdict-level'),
+            resultDesc: document.getElementById('verdict-desc'),
+            btnRouteName: document.getElementById('btn-route-name'),
+            reviewList: document.getElementById('review-list')
+        }
+            };
+
+            // 3b. STORAGE INIT
+            if (typeof RTStorageManager === 'undefined') {
+                console.error('Помилка: RTStorageManager не знайдено. Переконайтеся, що файл storage-manager.js завантажується.');
+            }
+
+            // 4. CORE FUNCTIONS
+            function switchScreen(screenName) {
+                Object.values(dom.screens).forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                dom.screens[screenName].classList.add('active');
+            }
+
+            function startTest() {
+                const intake = readIntake();
+                if (!intake.ok) {
+                    const box = document.getElementById('intake-error');
+                    box.textContent = intake.error;
+                    box.style.display = 'block';
+                    document.getElementById(intake.focus).focus();
+                    return;
+                }
+                document.getElementById('intake-error').style.display = 'none';
+                state = { currentIndex: 0, answers: {}, score: 0, completed: false, stats: {} };
+                state.intake = intake.data;
+                state.submissionId = crypto.randomUUID();
+                switchScreen('test');
+                renderQuestion();
+            }
+
+            function renderQuestion() {
+                const q = questions[state.currentIndex];
+                dom.ui.qNum.textContent = state.currentIndex + 1;
+                
+                const progressPct = ((state.currentIndex) / totalQuestions) * 100;
+                dom.ui.progress.style.width = `${progressPct}%`;
+                
+                dom.ui.errorMsg.style.display = 'none';
+                dom.ui.qText.innerHTML = q.question;
+                
+                dom.ui.optionsContainer.innerHTML = '';
+                
+                q.options.forEach((optText, index) => {
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = 'question-option';
+                    input.className = 'option-input';
+                    input.value = index;
+                    
+                    if (state.answers[state.currentIndex] === index) {
+                        input.checked = true;
+                        label.classList.add('selected');
+                    }
+
+                    input.addEventListener('change', () => {
+                        document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+                        label.classList.add('selected');
+                        dom.ui.errorMsg.style.display = 'none';
+                    });
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'option-text';
+                    textSpan.textContent = optText;
+
+                    label.appendChild(input);
+                    label.appendChild(textSpan);
+                    dom.ui.optionsContainer.appendChild(label);
+                });
+
+                dom.buttons.prev.disabled = state.currentIndex === 0;
+                
+                if (state.currentIndex === totalQuestions - 1) {
+                    dom.buttons.next.style.display = 'none';
+                    dom.buttons.finish.style.display = 'inline-flex';
+                } else {
+                    dom.buttons.next.style.display = 'inline-flex';
+                    dom.buttons.finish.style.display = 'none';
+                }
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="question-option"]:checked');
+                if (selected) {
+                    state.answers[state.currentIndex] = parseInt(selected.value);
+                    return true;
+                }
+                return false;
+            }
+
+            function nextQuestion() {
+                if (!saveAnswer()) {
+                    dom.ui.errorMsg.style.display = 'block';
+                    return;
+                }
+                if (state.currentIndex < totalQuestions - 1) {
+                    state.currentIndex++;
+                    renderQuestion();
+                }
+            }
+
+            function prevQuestion() {
+                saveAnswer(); 
+                dom.ui.errorMsg.style.display = 'none';
+                if (state.currentIndex > 0) {
+                    state.currentIndex--;
+                    renderQuestion();
+                }
+            }
+
+            function finishTest() {
+                if (state.completed) return;
+                if (!saveAnswer()) {
+                    dom.ui.errorMsg.style.display = 'block';
+                    return;
+                }
+                
+                state.completed = true;
+                calculateScore();
+                routeAndSave();
+                submitToSheet();
+                renderResults();
+                switchScreen('result');
+            }
+
+            function calculateScore() {
+                state.score = 0;
+                state.stats = { grammar: {c:0, t:0}, vocabulary: {c:0, t:0}, functional: {c:0, t:0}, reading: {c:0, t:0} };
+
+                questions.forEach((q, idx) => {
+                    const userAns = state.answers[idx];
+                    const isCorrect = userAns === q.correct;
+                    
+                    if (isCorrect) state.score++;
+                    
+                    if(state.stats[q.skill]) {
+                        state.stats[q.skill].t++;
+                        if(isCorrect) state.stats[q.skill].c++;
+                    }
+                });
+            }
+
+            function determineRouteDetails(score) {
+                let routeObj = { level: "A1", desc: "", file: ROUTES.A1 };
+                
+                if (score <= ROUTE_THRESHOLDS.A1) {
+                    routeObj.level = "A1";
+                    routeObj.desc = "Ваш результат показує, що зараз вам краще почати з діагностики рівня A1.";
+                    routeObj.file = ROUTES.A1;
+                } else if (score <= ROUTE_THRESHOLDS.A2) {
+                    routeObj.level = "A2";
+                    routeObj.desc = "Ви маєте базові знання. Наступний крок — детальніша діагностика рівня A2.";
+                    routeObj.file = ROUTES.A2;
+                } else if (score <= ROUTE_THRESHOLDS.B1) {
+                    routeObj.level = "B1";
+                    routeObj.desc = "Ваш результат показує, що вам варто пройти більш детальну діагностику рівня B1.";
+                    routeObj.file = ROUTES.B1;
+                } else {
+                    routeObj.level = "B2";
+                    routeObj.desc = "Ваш результат показує, що ви, ймовірно, вже вище базового B1. Наступний крок — діагностика B2.";
+                    routeObj.file = ROUTES.B2;
+                }
+                
+                return routeObj;
+            }
+
+            function routeAndSave() {
+                const routeData = determineRouteDetails(state.score);
+                state.routeLevel = routeData.level;
+                
+                state.resultDesc = routeData.desc;
+                state.routeFile = routeData.file;
+
+                let statsSave = {};
+                for (const [key, value] of Object.entries(state.stats)) {
+                    if (value.t > 0) statsSave[key] = `${value.c}/${value.t}`;
+                }
+                const resultObj = {
+                    score: state.score,
+                    total: totalQuestions,
+                    recommendedRoute: state.routeLevel,
+                    stats: statsSave,
+                    answers: state.answers
+                };
+
+                if (typeof RTStorageManager === 'undefined') {
+                    console.error('RTStorageManager не знайдено. Результати не збережено.');
+                    return;
+                }
+                try {
+                    const attempt = RTStorageManager.addEntryAttempt(resultObj);
+                    if (attempt && !attempt.success) {
+                        console.error('Помилка збереження результатів Entry Test:', attempt.error);
+                    }
+                } catch (e) {
+                    console.error('Критична помилка при збереженні:', e);
+                }
+            }
+
+            function renderResults() {
+                // Determine Visual Card Gradient
+                const CLASS_BY_ROUTE = { A1: "bg-developing", A2: "bg-a1plus", B1: "bg-ready", B2: "bg-b1b2" };
+                const uiClass = CLASS_BY_ROUTE[state.routeLevel] || "bg-developing";
+                
+                dom.ui.verdictCard.className = `verdict-card ${uiClass}`;
+                dom.ui.resultLevel.textContent = state.routeLevel + ' Route';
+                dom.ui.resultDesc.textContent = state.resultDesc;
+                const PRAISE_BY_ROUTE = {
+                    A1: "Чудова робота! Ти вже зробив важливий крок: перевірив свій рівень і знаєш, з чого почати.",
+                    A2: "Чудово! У тебе вже є база, на якій можна будувати впевненішу англійську.",
+                    B1: "Дуже добре! Ти вже впевнено орієнтуєшся в основних конструкціях. Далі головне: більше практикувати розмову.",
+                    B2: "Відмінно! Ти показав сильну базу. Тепер фокус на точності та природності мови."
+                };
+                const praiseEl = document.getElementById('praise-msg');
+                if (praiseEl) praiseEl.textContent = PRAISE_BY_ROUTE[state.routeLevel] || PRAISE_BY_ROUTE.A1;
+                dom.ui.btnRouteName.textContent = state.routeLevel;
+                dom.buttons.nextStep.href = state.routeFile;
+
+                // Animate Score Counter
+                let currentDisplay = 0;
+                const targetScore = state.score;
+                const duration = 1000; 
+                const stepTime = Math.max(duration / (targetScore || 1), 20);
+
+                dom.ui.finalScore.textContent = "0";
+                
+                const timer = setInterval(() => {
+                    if (currentDisplay >= targetScore) {
+                        clearInterval(timer);
+                        dom.ui.finalScore.textContent = targetScore;
+                    } else {
+                        currentDisplay++;
+                        dom.ui.finalScore.textContent = currentDisplay;
+                    }
+                }, stepTime);
+            }
+
+            function showReview() {
+                dom.ui.reviewList.innerHTML = '';
+                
+                questions.forEach((q, idx) => {
+                    const userAnsIdx = state.answers[idx];
+                    const isCorrect = userAnsIdx === q.correct;
+                    const statusClass = isCorrect ? 'correct' : 'incorrect';
+                    
+                    const userAnsText = userAnsIdx !== undefined ? q.options[userAnsIdx] : 'Немає відповіді';
+                    const correctAnsText = q.options[q.correct];
+
+                    const itemHTML = `
+                        <div class="review-item ${statusClass}">
+                            <div class="review-q-header">
+                                <span>Питання ${idx + 1}</span>
+                                <span>${q.level} Route</span>
+                            </div>
+                            <div class="review-question">${q.question}</div>
+                            <div class="review-answers">
+                                <div class="answer-row">
+                                    <span class="answer-label">Ваша відповідь:</span>
+                                    <span class="${isCorrect ? 'text-success' : 'text-danger'}">${userAnsText}</span>
+                                </div>
+                                ${!isCorrect ? `
+                                <div class="answer-row">
+                                    <span class="answer-label">Правильна відповідь:</span>
+                                    <span class="text-success">${correctAnsText}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                            <div class="review-explanation">
+                                <strong>Правило:</strong> ${q.explanation}
+                            </div>
+                        </div>
+                    `;
+                    
+                    dom.ui.reviewList.insertAdjacentHTML('beforeend', itemHTML);
+                });
+                
+                switchScreen('review');
+            }
+
+            function hideReview() {
+                switchScreen('result');
+            }
+
+            function resetTest() {
+                if(confirm('Почати тест знову? Попередній результат залишиться в історії.')) {
+                    switchScreen('start');
+                }
+            }
+
+            // 4b. INTAKE + SHEET SUBMISSION
+            const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqjhQJBCx2cEAQBmTCO1Hp8XAn7-OdQxP4KhSRXJ_otpcrr72c6jfIv2Uu42md2b4/exec'; // вставте URL веб-застосунку, що закінчується на /exec
+
+            const SHEET_ERRORS = {
+                validation: 'Сервер не прийняв дані. Перевірте ім\u2019я, email і згоду.',
+                rate_limited: 'Забагато запитів. Спробуйте за хвилину.',
+                too_large: 'Дані занадто великі.',
+                busy: 'Сервер зайнятий. Спробуйте ще раз.',
+                sheets_missing: 'Таблицю не знайдено на сервері.',
+                write_failed: 'Не вдалося записати результат у таблицю.',
+                server_error: 'Помилка на сервері.',
+                rejected: 'Запит відхилено.'
+            };
+
+            function hasControlChars(s) { return /[\u0000-\u001F\u007F]/.test(s); }
+
+            function readIntake() {
+                const name = document.getElementById('inp-name').value.trim();
+                const email = document.getElementById('inp-email').value.trim();
+                const telegram = document.getElementById('inp-telegram').value.trim();
+                const consent = document.getElementById('inp-consent').checked;
+                const website = document.getElementById('inp-website').value;
+
+                if (name.length < 1 || name.length > 60 || hasControlChars(name))
+                    return { ok: false, focus: 'inp-name', error: 'Вкажіть ім\u2019я (до 60 символів).' };
+                if (email && (email.length > 254 || !/^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@]{2,}$/.test(email)))
+                    return { ok: false, focus: 'inp-email', error: 'Перевірте формат email.' };
+                if (telegram && (telegram.length > 100 || hasControlChars(telegram)))
+                    return { ok: false, focus: 'inp-telegram', error: 'Перевірте Telegram.' };
+                if (!consent)
+                    return { ok: false, focus: 'inp-consent', error: 'Потрібна згода на обробку даних, щоб почати тест.' };
+
+                return { ok: true, data: { name, email, telegram, consent: true, website } };
+            }
+
+            async function submitToSheet() {
+                const el = document.getElementById('sheet-status');
+                const show = (text, kind) => {
+                    el.textContent = text;
+                    el.className = 'sheet-status ' + kind;
+                    el.style.display = 'block';
+                };
+
+                if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('PASTE_')) {
+                    show('Відправку в таблицю не налаштовано: не вказано адресу Apps Script.', 'err');
+                    return;
+                }
+
+                show('Відправка результату…', 'pending');
+
+                const payload = {
+                    testVersion: 'entry-v1',
+                    submissionId: state.submissionId,
+                    name: state.intake.name,
+                    email: state.intake.email,
+                    telegram: state.intake.telegram,
+                    consent: true,
+                    answers: questions.map((_, i) => (state.answers[i] === undefined ? null : state.answers[i])),
+                    website: state.intake.website
+                };
+
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        redirect: 'follow'
+                    });
+                    const text = await res.text();
+                    let data;
+                    try { data = JSON.parse(text); }
+                    catch (e) { throw new Error('некоректна відповідь сервера.'); }
+
+                    if (!data.ok) throw new Error((SHEET_ERRORS[data.error] || 'сервер відхилив запит.'));
+
+                    if (data.status === 'duplicate') show('Цей результат уже збережено.', 'ok');
+                    else if (data.emailSent) show('Збережено, лист надіслано.', 'ok');
+                    else show('Результат збережено, але лист не надіслано. Викладач побачить запис у таблиці.', 'warn');
+                } catch (err) {
+                    console.error('Sheet submit failed:', err);
+                    show('Не вдалося надіслати результат: ' + err.message + ' Ваш результат збережено на цьому пристрої.', 'err');
+                }
+            }
+
+            // 5. EVENT LISTENERS BINDING
+            dom.buttons.start.addEventListener('click', startTest);
+            dom.buttons.next.addEventListener('click', nextQuestion);
+            dom.buttons.prev.addEventListener('click', prevQuestion);
+            dom.buttons.finish.addEventListener('click', finishTest);
+            dom.buttons.review.addEventListener('click', showReview);
+            dom.buttons.closeReview.addEventListener('click', hideReview);
+            dom.buttons.restart.addEventListener('click', resetTest);
+            
+        });
+    </script>
+
+    <!-- VISUAL-ONLY ENHANCEMENTS (Animations & Observers) -->
+    <script>
+    (function () {
+        var root = document.documentElement;
+
+        // Question transition + aria progress
+        var qNum = document.getElementById('current-q-num');
+        var stage = document.getElementById('q-stage');
+        var bar = document.getElementById('progress-bar');
+        var track = bar ? bar.parentNode : null;
+        var lastQ = 0;
+        if (qNum && stage) {
+            new MutationObserver(function () {
+                var n = parseInt(qNum.textContent, 10) || 1;
+                var back = n < lastQ;
+                lastQ = n;
+                stage.classList.remove('q-anim', 'back');
+                void stage.offsetWidth;
+                stage.classList.add('q-anim');
+                if (back) stage.classList.add('back');
+                if (track) track.setAttribute('aria-valuenow', String(n - 1));
+            }).observe(qNum, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Animated radial score
+        var scoreEl = document.getElementById('final-score');
+        var totalEl = document.getElementById('score-total');
+        var ring = document.getElementById('score-ring-val');
+        var C = 339.292;
+        if (scoreEl && ring) {
+            new MutationObserver(function () {
+                var n = parseInt(scoreEl.textContent, 10) || 0;
+                var t = parseInt(totalEl && totalEl.textContent, 10) || 35;
+                ring.style.strokeDashoffset = String(C * (1 - Math.min(n / t, 1)));
+            }).observe(scoreEl, { childList: true, characterData: true, subtree: true });
+        }
+    })();
+    </script>
+</body>
+</html>

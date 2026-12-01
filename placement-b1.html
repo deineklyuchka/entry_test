@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>B1 Diagnostic Test | Ruslan Kliuchka · English Placement Test</title>
+    <style>
+        :root {
+            --primary: #2a52be;
+            --primary-hover: #1e3d92;
+            --primary-600: #2447a8;
+            --primary-300: #8ea6e6;
+            --primary-100: #dbe5ff;
+            --orange: #ffa203;
+            --orange-hover: #e69102;
+            --dark: #172033;
+            --light: #edf2ff;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+
+            --bg: #f3f6ff;
+            --surface: #ffffff;
+            --surface-2: #f6f8ff;
+            --surface-3: #eef2ff;
+            --text: #172033;
+            --text-soft: #4b5873;
+            --text-mute: #7a869e;
+            --line: rgba(23, 32, 51, 0.09);
+            --line-strong: rgba(42, 82, 190, 0.28);
+            --glass: rgba(255, 255, 255, 0.78);
+            --ring-track: rgba(42, 82, 190, 0.12);
+            --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.06), 0 1px 3px rgba(23, 32, 51, 0.05);
+            --shadow-md: 0 6px 18px -6px rgba(23, 32, 51, 0.12), 0 2px 6px rgba(23, 32, 51, 0.04);
+            --shadow-lg: 0 24px 60px -24px rgba(31, 50, 110, 0.28), 0 8px 20px -10px rgba(23, 32, 51, 0.08);
+            --glow: 0 0 0 4px rgba(42, 82, 190, 0.14);
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: all 0.25s var(--ease);
+            --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0c1220;
+            --surface: #141c2f;
+            --surface-2: #19223a;
+            --surface-3: #1e2944;
+            --text: #eaf0ff;
+            --text-soft: #b4c0dc;
+            --text-mute: #8493b3;
+            --line: rgba(255, 255, 255, 0.09);
+            --line-strong: rgba(142, 166, 230, 0.5);
+            --glass: rgba(16, 23, 40, 0.78);
+            --ring-track: rgba(142, 166, 230, 0.18);
+            --light: #1e2944;
+            --gray-100: #1a2339;
+            --gray-200: #263250;
+            --gray-300: #3a4868;
+            --gray-500: #8d9bb9;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.55);
+            --shadow-lg: 0 28px 60px -24px rgba(0, 0, 0, 0.7);
+            --glow: 0 0 0 4px rgba(142, 166, 230, 0.2);
+            color-scheme: dark;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+        }
+
+        /* ---------- BACKGROUND ---------- */
+        .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .bg-layer::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                radial-gradient(900px 520px at 12% -8%, rgba(42, 82, 190, 0.16), transparent 62%),
+                radial-gradient(760px 480px at 100% 6%, rgba(255, 162, 3, 0.10), transparent 60%),
+                radial-gradient(900px 600px at 50% 112%, rgba(42, 82, 190, 0.10), transparent 62%);
+        }
+        .bg-layer::after {
+            content: ""; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            opacity: 0.45;
+            -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+        }
+        .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; will-change: transform; }
+        .blob.b1 { width: 340px; height: 340px; background: #2a52be; top: -120px; left: -90px; animation: floaty 18s ease-in-out infinite; }
+        .blob.b2 { width: 260px; height: 260px; background: #ffa203; opacity: 0.16; bottom: 8%; right: -80px; animation: floaty 22s ease-in-out infinite reverse; }
+        :root[data-theme="dark"] .blob { opacity: 0.22; }
+        :root[data-theme="dark"] .blob.b2 { opacity: 0.1; }
+        @keyframes floaty { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(24px, 30px, 0); } }
+
+        /* ---------- HEADER ---------- */
+        .brand-header {
+            position: sticky; top: 0; z-index: 20;
+            padding: calc(0.7rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) 0.7rem max(1rem, env(safe-area-inset-left, 0px));
+            background: var(--glass);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .header-container { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; }
+        .brand-lockup { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+        .brand-mark {
+            width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
+            display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em;
+            background: linear-gradient(140deg, var(--primary) 0%, #4a73e0 100%);
+            box-shadow: 0 6px 14px -4px rgba(42, 82, 190, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            position: relative;
+        }
+        .brand-mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); border: 2px solid var(--surface); }
+        .brand-identity { display: flex; flex-direction: column; min-width: 0; }
+        .brand-name { font-size: 0.95rem; font-weight: 800; color: var(--text); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+        .brand-name span { color: var(--primary); }
+        :root[data-theme="dark"] .brand-name span { color: var(--primary-300); }
+        .brand-handle { font-size: 0.78rem; color: var(--text-mute); font-weight: 600; margin-top: 0.15rem; }
+
+        .header-right { display: flex; align-items: center; gap: 0.6rem; }
+        .route-badge { background: var(--surface-3); color: var(--primary); font-size: 0.74rem; font-weight: 700; padding: 0.32rem 0.75rem; border-radius: var(--radius-full); border: 1px solid var(--line); white-space: nowrap; }
+        :root[data-theme="dark"] .route-badge { color: var(--primary-300); }
+        .social-links { display: flex; gap: 0.35rem; align-items: center; }
+        .social-link, .icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--text-soft); text-decoration: none; background: transparent; border: 1px solid transparent; cursor: pointer; transition: var(--transition); }
+        .social-link:hover, .icon-btn:hover { color: var(--primary); background: var(--surface-3); border-color: var(--line); transform: translateY(-2px); }
+        :root[data-theme="dark"] .social-link:hover, :root[data-theme="dark"] .icon-btn:hover { color: var(--primary-300); }
+        .icon-btn svg .moon { display: none; }
+        :root[data-theme="dark"] .icon-btn svg .sun { display: none; }
+        :root[data-theme="dark"] .icon-btn svg .moon { display: block; }
+
+        :focus-visible { outline: 3px solid rgba(42, 82, 190, 0.55); outline-offset: 3px; border-radius: 10px; }
+        :root[data-theme="dark"] :focus-visible { outline-color: rgba(142, 166, 230, 0.8); }
+
+        /* ---------- LAYOUT ---------- */
+        main { position: relative; z-index: 1; flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1.25rem, 4vw, 3rem) max(1rem, env(safe-area-inset-right, 0px)) clamp(1.5rem, 4vw, 3rem) max(1rem, env(safe-area-inset-left, 0px)); }
+        .container { width: 100%; max-width: 760px; margin: 0 auto; }
+
+        /* ---------- SCREENS & CARDS ---------- */
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeInScreen 0.38s var(--ease) both; }
+        @keyframes fadeInScreen { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .card { background: var(--surface); border-radius: var(--radius-xl); padding: clamp(1.25rem, 4.5vw, 2.5rem); box-shadow: var(--shadow-lg); border: 1px solid var(--line); position: relative; overflow: hidden; }
+        .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--primary), #5b84ee 60%, var(--orange)); opacity: 0.9; }
+
+        /* ---------- START / HERO ---------- */
+        .start-card { text-align: center; padding-top: clamp(2rem, 6vw, 3.4rem); padding-bottom: clamp(1.75rem, 5vw, 2.8rem); }
+        .start-card::after { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; top: -190px; left: 50%; margin-left: -180px; background: radial-gradient(circle, rgba(42, 82, 190, 0.16), transparent 68%); pointer-events: none; }
+        .hero-brand { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.85rem 0.35rem 0.4rem; border-radius: var(--radius-full); background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 1.4rem; position: relative; z-index: 1; }
+        .hero-brand .dot { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(140deg, var(--primary), #4a73e0); color: #fff; display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; }
+        .hero-brand b { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+        .hero-brand i { font-style: normal; font-size: 0.78rem; color: var(--text-mute); font-weight: 600; }
+        .start-card .subtitle { position: relative; z-index: 1; color: var(--orange-hover); font-weight: 800; margin-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem; }
+        .start-card h2 { position: relative; z-index: 1; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 1rem; color: var(--text); }
+        .start-card h2 em { font-style: normal; background: linear-gradient(100deg, var(--primary) 10%, #5b84ee 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        :root[data-theme="dark"] .start-card h2 em { background: linear-gradient(100deg, #8ea6e6, #b8c8f5); -webkit-background-clip: text; background-clip: text; }
+        .hero-lead { position: relative; z-index: 1; color: var(--text-soft); font-size: clamp(1rem, 2.6vw, 1.15rem); max-width: 34rem; margin: 0 auto 0.7rem; font-weight: 500; }
+        .start-card p { position: relative; z-index: 1; color: var(--text-mute); margin: 0 auto 1.8rem; font-size: 0.98rem; max-width: 34rem; }
+
+        .info-badges { position: relative; z-index: 1; display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .badge { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--surface-2); border: 1px solid var(--line); padding: 0.5rem 0.95rem; border-radius: var(--radius-full); font-size: 0.86rem; font-weight: 600; color: var(--text-soft); transition: var(--transition); }
+        .badge svg { width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; }
+        :root[data-theme="dark"] .badge svg { color: var(--primary-300); }
+        .badge:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+
+        /* ---------- BUTTONS ---------- */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 52px; padding: 0.85rem 1.7rem; border-radius: var(--radius-md); font-size: 1rem; font-weight: 700; letter-spacing: -0.005em; cursor: pointer; border: 1px solid transparent; transition: var(--transition); text-decoration: none; user-select: none; -webkit-tap-highlight-color: transparent; text-align: center; position: relative; overflow: hidden; }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.25s var(--ease); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn:active:not(:disabled) { transform: scale(0.98); }
+        .btn-primary { background: linear-gradient(180deg, #3764d4 0%, var(--primary) 100%); color: #fff; box-shadow: 0 10px 22px -10px rgba(42, 82, 190, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 16px 28px -10px rgba(42, 82, 190, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+        .btn-primary:hover:not(:disabled) svg.arrow { transform: translateX(3px); }
+        .btn-orange { background: linear-gradient(180deg, #ffb52e 0%, var(--orange) 100%); color: #2a1a00; box-shadow: 0 10px 22px -10px rgba(255, 162, 3, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+        .btn-orange:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 16px 28px -10px rgba(255, 162, 3, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+        .btn-orange:hover:not(:disabled) svg.arrow { transform: translateX(3px); }
+        .btn-outline { background: transparent; color: var(--text-soft); border: 1.5px solid var(--line); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--line-strong); color: var(--text); background: var(--surface-2); transform: translateY(-2px); }
+        .btn-primary::after, .btn-orange::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg) translate3d(-120%, 0, 0); transition: transform 0.7s var(--ease); }
+        .btn-primary:hover:not(:disabled)::after, .btn-orange:hover:not(:disabled)::after { transform: skewX(-20deg) translate3d(520%, 0, 0); }
+        #btn-start { font-size: 1.08rem; padding: 1rem 2.2rem; min-height: 56px; }
+
+        /* ---------- TEST UI ---------- */
+        .micro-brand { font-size: 0.7rem; font-weight: 800; color: var(--text-mute); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.7rem; }
+        .micro-brand::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 162, 3, 0.18); flex-shrink: 0; }
+        .micro-brand::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+        .test-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.8rem; }
+        .progress-text { font-weight: 600; color: var(--text-mute); font-size: 0.92rem; }
+        .progress-text span { display: inline-block; font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 0 0.15rem; font-variant-numeric: tabular-nums; }
+        .progress-container { width: 100%; height: 10px; background: var(--ring-track); border-radius: var(--radius-full); margin-bottom: 1.75rem; position: relative; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; border-radius: var(--radius-full); position: relative; background: linear-gradient(90deg, var(--primary) 0%, #5b84ee 70%, #ffb52e 100%); box-shadow: 0 0 14px rgba(42, 82, 190, 0.5); transition: width 0.5s var(--ease); }
+        .progress-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%); background-size: 200% 100%; animation: shimmer 2.6s linear infinite; }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        .q-stage { animation: none; }
+        .q-stage.q-anim { animation: qIn 0.3s var(--ease) both; }
+        @keyframes qIn { from { opacity: 0; transform: translate3d(22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+        .q-stage.q-anim.back { animation-name: qInBack; }
+        @keyframes qInBack { from { opacity: 0; transform: translate3d(-22px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+        .reading-box { background: linear-gradient(180deg, var(--surface-3), var(--surface-2)); padding: 1.25rem 1.4rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--line); border-left: 4px solid var(--primary); font-size: 1.02rem; color: var(--text); line-height: 1.7; display: none; position: relative; }
+        .reading-box::before { content: "READING"; display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.16em; color: var(--primary); margin-bottom: 0.5rem; }
+        :root[data-theme="dark"] .reading-box::before { color: var(--primary-300); }
+        .listening-box { display: none; text-align: center; margin-bottom: 1.5rem; padding: 1.35rem; background: var(--surface-2); border-radius: var(--radius-md); border: 1px dashed var(--line-strong); }
+        .listening-box > div { color: var(--text-mute) !important; }
+        .btn-listen { background: var(--surface); border: 1.5px solid var(--primary); color: var(--primary); padding: 0.8rem 1.5rem; min-height: 48px; border-radius: var(--radius-full); font-weight: 700; font-size: 1.02rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.55rem; transition: var(--transition); box-shadow: var(--shadow-sm); }
+        :root[data-theme="dark"] .btn-listen { color: var(--primary-300); border-color: var(--primary-300); }
+        .btn-listen:hover { background: var(--primary); color: #fff; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-listen.playing { background: var(--orange); border-color: var(--orange); color: #2a1a00; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 162, 3, 0.45); } 70% { box-shadow: 0 0 0 12px rgba(255, 162, 3, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 162, 3, 0); } }
+
+        .question-text { font-size: clamp(1.25rem, 4.2vw, 1.6rem); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.6rem; color: var(--text); overflow-wrap: anywhere; }
+
+        .options-grid { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.75rem; counter-reset: opt; }
+        .option-label { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 60px; padding: 0.85rem 3.4rem 0.85rem 0.9rem; border: 1.5px solid var(--line); border-radius: var(--radius-md); cursor: pointer; background: var(--surface-2); transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease); counter-increment: opt; -webkit-tap-highlight-color: transparent; }
+        .option-label::before { content: counter(opt, upper-alpha); flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 0.85rem; font-weight: 800; color: var(--text-soft); background: var(--surface); border: 1px solid var(--line); transition: var(--transition); }
+        .option-label::after { content: ""; position: absolute; right: 1rem; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; border: 2px solid var(--gray-300); background: transparent center / 14px 14px no-repeat; transition: var(--transition); }
+        .option-label:hover { border-color: var(--line-strong); background: var(--surface-3); transform: translateY(-2px) scale(1.01); box-shadow: var(--shadow-md); }
+        .option-label:hover::before { border-color: var(--line-strong); color: var(--primary); }
+        .option-label:active { transform: scale(0.99); }
+        .option-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+        .option-text { font-size: 1.05rem; color: var(--text); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+        .option-input:checked + .option-text { color: var(--primary); }
+        :root[data-theme="dark"] .option-input:checked + .option-text { color: #fff; }
+        .option-label.selected { border-color: var(--primary); background: linear-gradient(180deg, var(--surface-3), var(--surface-2)); box-shadow: var(--glow), var(--shadow-md); animation: selectPop 0.3s var(--ease); }
+        :root[data-theme="dark"] .option-label.selected { border-color: var(--primary-300); }
+        .option-label.selected::before { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .option-label.selected::after { background-color: var(--primary); border-color: var(--primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); animation: checkPop 0.32s var(--ease); }
+        .option-label:has(.option-input:focus-visible) { outline: 3px solid rgba(42, 82, 190, 0.55); outline-offset: 2px; }
+        @keyframes selectPop { 0% { transform: scale(1); } 45% { transform: scale(1.018); } 100% { transform: scale(1); } }
+        @keyframes checkPop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+        .test-controls { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+        .test-controls .btn { min-width: 132px; }
+        .error-message { color: var(--danger); background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.22); padding: 0.65rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.25rem; display: none; animation: shake 0.4s var(--ease); }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+        /* ---------- RESULT ---------- */
+        .result-header { text-align: center; margin-bottom: 1.5rem; }
+        .result-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface-3); color: var(--primary); padding: 0.45rem 1.1rem; border-radius: var(--radius-full); font-weight: 800; font-size: 0.74rem; letter-spacing: 0.14em; border: 1px solid var(--line); }
+        :root[data-theme="dark"] .result-badge { color: var(--primary-300); }
+
+        .verdict-card { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: clamp(1.4rem, 4vw, 2.2rem); margin-bottom: 1.75rem; color: #fff; box-shadow: var(--shadow-lg); display: grid; grid-template-columns: auto 1fr; gap: clamp(1.1rem, 4vw, 2rem); align-items: center; }
+        .verdict-card::before { content: ""; position: absolute; width: 320px; height: 320px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%); pointer-events: none; }
+        .verdict-card::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.5px); background-size: 18px 18px; opacity: 0.5; pointer-events: none; }
+        
+        .bg-developing { background: linear-gradient(135deg, #3a4a6e 0%, var(--dark) 100%); }
+        .bg-b1plus { background: linear-gradient(135deg, #3764d4 0%, #1e3a8a 100%); }
+        .bg-ready { background: linear-gradient(135deg, #12b886 0%, #047857 100%); }
+
+        .score-ring { position: relative; width: clamp(128px, 32vw, 164px); height: clamp(128px, 32vw, 164px); flex-shrink: 0; z-index: 1; }
+        .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .score-ring .trk { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 9; }
+        .score-ring .val { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 1.1s var(--ease); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)); }
+        .score-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+        .score-num { font-size: clamp(2.4rem, 8vw, 3.2rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+        .score-of { font-size: 0.9rem; font-weight: 600; opacity: 0.75; margin-top: 0.3rem; }
+        .verdict-body { position: relative; z-index: 1; min-width: 0; }
+        .verdict-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.5rem; }
+        .verdict-level { font-size: clamp(1.9rem, 6.5vw, 2.8rem); font-weight: 800; margin-bottom: 0.6rem; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+        .verdict-level::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--orange); margin-top: 0.7rem; }
+        .verdict-score { display: none; }
+        .verdict-desc { font-size: 0.98rem; opacity: 0.95; line-height: 1.55; }
+
+        .section-eyebrow { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-mute); margin-bottom: 0.9rem; }
+        .section-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+        .profile-section { margin-bottom: 1.75rem; }
+        .profile-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; color: var(--text); }
+        #skills-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+        .skill-row { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1rem 1.1rem 1.05rem; transition: var(--transition); position: relative; animation: rise 0.5s var(--ease) both; }
+        .skill-row:nth-child(1) { animation-delay: 0.05s; } .skill-row:nth-child(2) { animation-delay: 0.1s; } .skill-row:nth-child(3) { animation-delay: 0.15s; } .skill-row:nth-child(4) { animation-delay: 0.2s; } .skill-row:nth-child(5) { animation-delay: 0.25s; }
+        .skill-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .skill-row:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+        .skill-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.7rem; font-size: 0.85rem; font-weight: 700; color: var(--text-soft); }
+        .skill-header span:last-child { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+        .skill-bar-bg { width: 100%; height: 8px; background: var(--ring-track); border-radius: var(--radius-full); overflow: hidden; }
+        .skill-bar-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--primary), #5b84ee); transition: width 1s var(--ease); }
+        .skill-row[data-tier="low"] .skill-bar-fill { background: linear-gradient(90deg, #f97316, var(--orange)); }
+        .skill-row[data-tier="high"] .skill-bar-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+        .skill-status { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.7rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-mute); }
+        .skill-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+        .skill-row[data-tier="low"] .skill-status::before { background: var(--orange); }
+        .skill-row[data-tier="high"] .skill-status::before { background: var(--success); }
+        @keyframes rise { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+        .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1.75rem; }
+        .analysis-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.3rem; position: relative; overflow: hidden; transition: var(--transition); }
+        .analysis-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .analysis-box::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--success); }
+        .analysis-box.weak::before { background: linear-gradient(180deg, #f97316, var(--orange)); }
+        .analysis-box h4 { display: flex; align-items: center; gap: 0.55rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 1rem; color: var(--text); text-transform: uppercase; line-height: 1.35; }
+        .analysis-box h4 .ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: rgba(16, 185, 129, 0.14); color: var(--success); }
+        .analysis-box.weak h4 .ico { background: rgba(255, 162, 3, 0.16); color: #d98400; }
+        .analysis-box h4 .ico svg { width: 16px; height: 16px; }
+        .analysis-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+        .analysis-list li { font-size: 0.92rem; display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 600; padding: 0.55rem 0.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); transition: var(--transition); }
+        .analysis-list li:hover { transform: translateX(3px); border-color: var(--line-strong); }
+        .list-strength li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; font-size: 0.72rem; background: rgba(16, 185, 129, 0.16); color: var(--success); font-weight: 800; }
+        .list-weakness li::before { content: "↗"; display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; font-size: 0.78rem; background: rgba(255, 162, 3, 0.18); color: #d98400; font-weight: 800; }
+        .empty-state { font-style: italic; color: var(--text-mute) !important; background: transparent !important; border-style: dashed !important; }
+        .empty-state::before { display: none !important; }
+
+        .result-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+        #btn-secondary-action { min-height: 58px; font-size: 1.04rem; }
+        #btn-restart { border: none !important; min-height: 44px; }
+
+        /* ---------- LEARNING FOCUS ---------- */
+        .focus-loader { text-align: center; margin: 2.5rem 0; display: none; }
+        .focus-loader p { color: var(--text) !important; }
+        .focus-spinner { display: inline-block; width: 42px; height: 42px; border: 4px solid var(--ring-track); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .learning-focus-container { display: none; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); animation: fadeInScreen 0.5s var(--ease) both; }
+        .focus-title { text-align: center; font-size: clamp(1.15rem, 3.8vw, 1.5rem); font-weight: 800; letter-spacing: 0.01em; color: var(--text); margin-bottom: 1.5rem; line-height: 1.25; }
+        .focus-title::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--primary), var(--orange)); margin: 0.8rem auto 0; }
+
+        .focus-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1.5rem; }
+        .focus-summary-card { background: linear-gradient(180deg, var(--surface-3), var(--surface-2)); padding: 1.15rem 0.8rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--line); transition: var(--transition); }
+        .focus-summary-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .focus-summary-card .lbl { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; color: var(--text-mute); text-transform: uppercase; margin-bottom: 0.5rem; line-height: 1.3; }
+        .focus-summary-card .val { font-size: clamp(1.05rem, 3.4vw, 1.35rem); font-weight: 800; letter-spacing: -0.02em; color: var(--primary); overflow-wrap: anywhere; }
+        :root[data-theme="dark"] .focus-summary-card .val { color: var(--primary-300); }
+        .focus-summary-card:nth-child(2) .val { color: #d98400; }
+
+        .focus-distribution { background: var(--surface-2); padding: 1.35rem; border-radius: var(--radius-lg); border: 1px solid var(--line); margin-bottom: 1.5rem; }
+        .focus-distribution h4, .focus-priorities h4, .lesson-path h4 { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; color: var(--text-mute); text-transform: uppercase; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+        .focus-distribution h4::after, .focus-priorities h4::after, .lesson-path h4::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+        .dist-row { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 0.9rem; }
+        .dist-row:last-child { margin-bottom: 0; }
+        .dist-label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+        .dist-bar-wrapper { height: 10px; background: var(--ring-track); border-radius: var(--radius-full); overflow: hidden; }
+        .dist-bar-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--primary), #5b84ee); transform-origin: left center; animation: grow 0.9s var(--ease) both; }
+        @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .dist-pct { font-weight: 800; font-size: 0.92rem; color: var(--primary); text-align: right; min-width: 44px; font-variant-numeric: tabular-nums; }
+        :root[data-theme="dark"] .dist-pct { color: var(--primary-300); }
+        .dist-maintenance { grid-column: 2 / -1; justify-self: start; font-size: 0.66rem; color: var(--text-mute); background: var(--surface); border: 1px solid var(--line); padding: 0.15rem 0.55rem; border-radius: var(--radius-full); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+        .focus-priorities { margin-bottom: 1.75rem; }
+        .priority-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+        .priority-tag { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface); border: 1.5px solid rgba(255, 162, 3, 0.55); color: var(--text); padding: 0.5rem 0.95rem; border-radius: var(--radius-full); font-size: 0.88rem; font-weight: 700; transition: var(--transition); animation: rise 0.45s var(--ease) both; }
+        .priority-tag:nth-child(2) { animation-delay: 0.05s; } .priority-tag:nth-child(3) { animation-delay: 0.1s; } .priority-tag:nth-child(4) { animation-delay: 0.15s; } .priority-tag:nth-child(5) { animation-delay: 0.2s; }
+        .priority-tag:hover { transform: translateY(-2px) scale(1.02); background: rgba(255, 162, 3, 0.1); box-shadow: var(--shadow-sm); }
+        .priority-tag span { color: #d98400; font-weight: 800; }
+
+        /* roadmap timeline */
+        .lesson-sequence { display: flex; flex-direction: column; gap: 0.9rem; position: relative; padding-left: 0; }
+        .lesson-sequence::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: linear-gradient(180deg, var(--primary), var(--primary-300) 60%, var(--ring-track)); border-radius: 2px; }
+        .lesson-card { position: relative; background: var(--surface-2); border: 1px solid var(--line); padding: 1.1rem 1.15rem; border-radius: var(--radius-md); display: flex; gap: 1rem; align-items: flex-start; transition: var(--transition); animation: rise 0.5s var(--ease) both; margin-left: 0; }
+        .lesson-card:nth-child(1) { animation-delay: 0.04s; } .lesson-card:nth-child(2) { animation-delay: 0.1s; } .lesson-card:nth-child(3) { animation-delay: 0.16s; } .lesson-card:nth-child(4) { animation-delay: 0.22s; } .lesson-card:nth-child(5) { animation-delay: 0.28s; } .lesson-card:nth-child(n+6) { animation-delay: 0.34s; }
+        .lesson-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .lesson-num { background: linear-gradient(140deg, var(--primary), #4a73e0); color: #fff; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; box-shadow: 0 8px 16px -8px rgba(42, 82, 190, 0.8), 0 0 0 4px var(--surface); position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
+        .lesson-info { flex: 1; min-width: 0; }
+        .lesson-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; gap: 0.75rem; }
+        .lesson-header h5 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text); margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+        .lesson-info p { font-size: 0.92rem; color: var(--text-soft); line-height: 1.5; margin-bottom: 0.35rem; }
+        .lesson-info p strong { color: var(--text); font-weight: 700; }
+        .lesson-reason { font-size: 0.85rem !important; color: var(--text-mute) !important; margin: 0 !important; }
+
+        .badge-priority { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.28rem 0.65rem; border-radius: var(--radius-full); text-transform: uppercase; white-space: nowrap; }
+        .badge-priority.high { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+        .badge-priority.priority { background: rgba(255, 162, 3, 0.16); color: #b87300; }
+        .badge-priority.preq { background: rgba(42, 82, 190, 0.12); color: var(--primary); }
+        .badge-priority.maint { background: var(--surface-3); color: var(--text-mute); }
+        .badge-priority.prac { background: rgba(16, 185, 129, 0.14); color: #059669; }
+        :root[data-theme="dark"] .badge-priority.high { color: #fca5a5; }
+        :root[data-theme="dark"] .badge-priority.priority { color: #ffc85c; }
+        :root[data-theme="dark"] .badge-priority.preq { color: var(--primary-300); }
+        :root[data-theme="dark"] .badge-priority.prac { color: #6ee7b7; }
+
+        /* ---------- REVIEW SCREEN ---------- */
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .review-header h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+        .review-list { display: flex; flex-direction: column; gap: 1.25rem; max-height: 65vh; overflow-y: auto; padding-right: 0.5rem; }
+        .review-list::-webkit-scrollbar { width: 6px; }
+        .review-list::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 4px; }
+        .review-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+        
+        .review-item { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.5rem; background: var(--surface-2); transition: var(--transition); }
+        .review-item:hover { box-shadow: var(--shadow-sm); border-color: var(--line-strong); }
+        .review-item.correct { border-left: 4px solid var(--success); }
+        .review-item.incorrect { border-left: 4px solid var(--danger); }
+        
+        .review-q-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--text-mute); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+        .review-question { font-weight: 700; font-size: 1.15rem; margin-bottom: 1.25rem; color: var(--text); line-height: 1.4; }
+        
+        .review-answers { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; font-size: 0.95rem; }
+        .answer-row { display: flex; align-items: flex-start; gap: 0.5rem; }
+        .answer-label { font-weight: 600; min-width: 140px; color: var(--text-soft); }
+        .text-success { color: var(--success); font-weight: 700; }
+        .text-danger { color: var(--danger); font-weight: 700; }
+        
+        /* brand stamp */
+        .result-brand-stamp { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .stamp-logo-mark { width: 44px; height: 44px; background: linear-gradient(140deg, var(--primary), #4a73e0); color: #fff; border-radius: 13px; display: grid; place-items: center; font-weight: 800; font-size: 1rem; margin-bottom: 0.7rem; box-shadow: 0 10px 20px -8px rgba(42, 82, 190, 0.7); }
+        .stamp-name { font-weight: 800; color: var(--text); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .stamp-handle { color: var(--text-mute); font-size: 0.88rem; font-weight: 600; margin-top: 0.15rem; }
+
+        /* ---------- FOOTER ---------- */
+        .brand-footer { position: relative; z-index: 1; padding: 1.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(1.75rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); text-align: center; border-top: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); margin-top: auto; }
+        .footer-content { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+        .footer-brand { font-weight: 800; color: var(--text); font-size: 0.92rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .footer-handle { color: var(--primary); font-size: 0.86rem; font-weight: 600; }
+        :root[data-theme="dark"] .footer-handle { color: var(--primary-300); }
+        .footer-socials { margin: 0.55rem 0 0.3rem; display: flex; justify-content: center; align-items: center; gap: 0.6rem; color: var(--text-mute); }
+        .footer-socials a { color: var(--text-soft); text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 0.3rem 0.2rem; background: linear-gradient(var(--primary), var(--primary)) no-repeat 0 100% / 0 2px; transition: background-size 0.3s var(--ease), color 0.2s ease; }
+        .footer-socials a:hover { color: var(--primary); background-size: 100% 2px; }
+        .footer-copyright { color: var(--text-mute); font-size: 0.78rem; font-weight: 500; margin-top: 0.3rem; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (min-width: 1600px) { .container { max-width: 820px; } .card { padding: 3rem; } }
+        @media (max-width: 760px) {
+            .route-badge { display: none !important; }
+        }
+        @media (max-width: 640px) {
+            .brand-handle { display: none; }
+            .brand-name { font-size: 0.85rem; }
+            .verdict-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+            .verdict-level::after { margin-left: auto; margin-right: auto; }
+            #skills-container { grid-template-columns: 1fr; }
+            .skill-row:last-child:nth-child(odd) { grid-column: auto; }
+            .analysis-grid { grid-template-columns: 1fr; }
+            .focus-summary-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+            .focus-summary-card { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 0.9rem 1.1rem; gap: 1rem; }
+            .focus-summary-card .lbl { margin: 0; }
+            .focus-summary-card .val { text-align: right; }
+            .test-controls .btn { flex: 1; min-width: 0; padding-left: 0.9rem; padding-right: 0.9rem; }
+            .lesson-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .dist-row { grid-template-columns: 1fr auto; }
+            .dist-bar-wrapper { grid-column: 1 / -1; grid-row: 2; }
+            .dist-maintenance { grid-column: 1 / -1; }
+            .lesson-sequence::before { left: 19px; }
+            .lesson-num { width: 40px; height: 40px; border-radius: 12px; }
+            .lesson-card { padding: 1rem; gap: 0.85rem; }
+            .review-answers .answer-row { flex-direction: column; gap: 0.1rem; }
+            .answer-label { min-width: auto; margin-bottom: 0.1rem; }
+        }
+        @media (max-width: 360px) {
+            .card { padding: 1.1rem; }
+            .option-label { padding-right: 3rem; gap: 0.7rem; }
+            .option-label::before { width: 30px; height: 30px; }
+            .brand-mark { width: 34px; height: 34px; }
+            .social-link, .icon-btn { width: 36px; height: 36px; }
+        }
+        @media (max-height: 480px) and (orientation: landscape) {
+            main { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+            .brand-header { position: static; }
+            .options-grid { gap: 0.5rem; }
+            .option-label { min-height: 52px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+/* ===== COLOR SCHEME FROM ENTRY 2 (palette + gradients) ===== */
+        .brand-header {
+            background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 55%, #7C3AED 100%);
+            border-bottom: none;
+            box-shadow: 0 10px 28px -12px rgba(30, 58, 138, 0.6);
+        }
+        .brand-header .brand-name { color: #fff; }
+        .brand-header .brand-name span { color: #FDE68A; }
+        .brand-header .brand-handle { color: rgba(255, 255, 255, 0.78); }
+        .brand-header .brand-mark { background: #F59E0B; color: #1E293B; }
+        .brand-header .brand-mark::after { border-color: #1E3A8A; }
+        .brand-header .icon-btn, .brand-header .social-link { color: #fff; }
+        .brand-header .icon-btn:hover, .brand-header .social-link:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+        .brand-header .route-badge { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.3); }
+
+        body {
+            background:
+                radial-gradient(900px 500px at 0% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+                radial-gradient(800px 500px at 100% 0%, rgba(245, 158, 11, 0.14), transparent 60%),
+                radial-gradient(900px 600px at 50% 110%, rgba(139, 92, 246, 0.14), transparent 60%),
+                var(--bg);
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+            box-shadow: 0 24px 56px -22px rgba(30, 58, 138, 0.38);
+        }
+        .start-card h2 em {
+            background: linear-gradient(90deg, #1E3A8A, #7C3AED 60%, #F59E0B);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .start-card .subtitle { color: #D97706; }
+        .badge { background: linear-gradient(90deg, #FEF3C7, #FDE68A); color: #78350F; border-color: transparent; }
+        .badge svg { color: #B45309; }
+        :root[data-theme="dark"] .badge { background: linear-gradient(90deg, #78350F, #92400E); color: #FEF3C7; }
+
+        .btn-primary { background: linear-gradient(135deg, #1D4ED8, #7C3AED); }
+        .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #1E40AF, #6D28D9); }
+        .btn-orange { background: linear-gradient(135deg, #F59E0B, #F97316); color: #fff; }
+
+        .progress-container { background: rgba(59, 130, 246, 0.14); }
+        .progress-bar { background: linear-gradient(90deg, #3B82F6, #8B5CF6, #F59E0B); }
+
+        .option-label:hover { border-color: #8B5CF6; background: rgba(139, 92, 246, 0.07); }
+        .option-label.selected {
+            border-color: #7C3AED;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.14), rgba(245, 158, 11, 0.10));
+        }
+        .option-label.selected::before { background: linear-gradient(135deg, #7C3AED, #F59E0B); border-color: transparent; }
+
+        .micro-brand { color: #7C3AED; }
+        .micro-brand::before { background: #F59E0B; }
+
+        /* Verdict colors by route: A1 amber, A2 green, B1 blue-indigo, B2 violet-pink */
+        .bg-developing { background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important; }
+        .bg-a1plus     { background: linear-gradient(135deg, #10B981 0%, #0D9488 100%) !important; }
+        .bg-ready      { background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important; }
+        .bg-b1b2       { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%) !important; }
+
+        .review-item { background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
+        .review-item.correct { border-left-color: #10B981; }
+        .review-item.incorrect { border-left-color: #F43F5E; }
+        .review-explanation strong { color: #7C3AED; }
+        .result-badge { background: linear-gradient(90deg, #EDE9FE, #FCE7F3); color: #6D28D9; }
+        :root[data-theme="dark"] .result-badge { background: linear-gradient(90deg, #3B1F6B, #5B2150); color: #E9D5FF; }
+    
+        .bg-b1plus { background: linear-gradient(135deg, #10B981 0%, #0D9488 100%) !important; }
+    </style>
+    <script src="theme.js"></script>
+    <style>html,body{overflow-x:clip}</style>
+</head>
+<body>
+
+    <div class="bg-layer" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+
+    <header class="brand-header">
+        <div class="header-container">
+            <div class="brand-lockup">
+                <div class="brand-mark" aria-hidden="true">RT</div>
+                <div class="brand-identity">
+                    <div class="brand-name">RUSLAN <span>KLIUCHKA</span></div>
+                    <div class="brand-tagline" style="font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.72">English Teacher &amp; Language Educator</div>
+                    <div class="brand-handle">@ruslan_the_teacher</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div id="header-route-badge" class="route-badge" style="display: none;">A2 Placement → B1 Diagnostic</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/ruslan_the_teacher" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@ruslan_the_teacher" target="_blank" rel="noopener" class="social-link" title="TikTok" aria-label="TikTok">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </a>
+                    <button type="button" id="theme-toggle" class="icon-btn" title="Тема" aria-label="Перемкнути світлу/темну тему">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></g><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <!-- START SCREEN -->
+            <div id="start-screen" class="screen active">
+                <div class="card start-card">
+                    <div class="hero-brand"><span class="dot">RT</span><b>Ruslan Kliuchka</b><i>@ruslan_the_teacher</i></div>
+                    <div class="subtitle">Diagnostic Stage 4</div>
+                    <h2>B1 English <em>Diagnostic</em></h2>
+                    <p class="hero-lead">Перевірмо ваші знання на середньому рівні (Intermediate B1).</p>
+                    <p>Цей тест допоможе визначити ваш точний рівень у межах B1 та сформувати персональний профіль навичок.</p>
+
+                    <div class="info-badges">
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>30 питань</span>
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>~ 20 хвилин</span>
+                        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>Включає аудіювання</span>
+                    </div>
+
+                    <button id="btn-start" class="btn btn-primary">
+                        Почати тест
+                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TEST SCREEN -->
+            <div id="test-screen" class="screen">
+                <div class="card">
+                    <div class="micro-brand">RUSLAN KLIUCHKA &bull; B1 DIAGNOSTIC</div>
+
+                    <div class="test-header">
+                        <div class="progress-text">Питання <span id="current-q-num">1</span> із 30</div>
+                    </div>
+
+                    <div class="progress-container" role="progressbar" aria-label="Прогрес тесту" aria-valuemin="0" aria-valuemax="30">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+
+                    <div id="q-stage" class="q-stage">
+                        <div id="error-msg" class="error-message" role="alert">Будь ласка, оберіть варіант відповіді перед тим, як продовжити.</div>
+
+                        <div id="reading-box" class="reading-box"></div>
+                        <div id="listening-box" class="listening-box">
+                            <button id="btn-play-audio" class="btn-listen">
+                                🔊 Слухати аудіо
+                            </button>
+                            <div style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.5rem;">Натисніть, щоб прослухати запис</div>
+                        </div>
+
+                        <div id="question-text" class="question-text">Завантаження питання...</div>
+
+                        <div id="options-container" class="options-grid" role="radiogroup"></div>
+                    </div>
+
+                    <div class="test-controls">
+                        <button id="btn-prev" class="btn btn-outline" disabled>Назад</button>
+                        <button id="btn-next" class="btn btn-primary">Далі</button>
+                        <button id="btn-finish" class="btn btn-orange" style="display: none;">Завершити тест</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT SCREEN -->
+            <div id="result-screen" class="screen">
+                <div class="card">
+                    <div class="result-header">
+                        <div class="result-badge">ТЕСТ ЗАВЕРШЕНО 🎯</div>
+                    </div>
+
+                    <div id="verdict-card" class="verdict-card bg-b1plus">
+                        <div class="score-ring" aria-hidden="true">
+                            <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"></circle><circle id="score-ring-val" class="val" cx="60" cy="60" r="54"></circle></svg>
+                            <div class="score-center"><span class="score-num" id="final-score">0</span><span class="score-of">/ <span id="score-total">30</span></span></div>
+                        </div>
+                        <div class="verdict-body">
+                            <div class="verdict-kicker">Ваш рівень</div>
+                            <div id="verdict-level" class="verdict-level">B1+</div>
+                            <div id="verdict-desc" class="verdict-desc">У вас хороша база, але деякі теми потребують додаткової практики.</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-eyebrow">Skills</div>
+                        <div class="profile-title">Ваш профіль навичок</div>
+                        <div id="skills-container"></div>
+                    </div>
+
+                    <div class="analysis-grid">
+                        <div class="analysis-box">
+                            <h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>ВАШІ СИЛЬНІ СТОРОНИ</h4>
+                            <ul id="strengths-list" class="analysis-list list-strength"></ul>
+                        </div>
+                        <div class="analysis-box weak">
+                            <h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>ЩО ВАРТО ПОКРАЩИТИ НАСАМПЕРЕД</h4>
+                            <ul id="weaknesses-list" class="analysis-list list-weakness"></ul>
+                        </div>
+                    </div>
+
+                    <div class="result-actions" id="result-actions-container">
+                        <a id="btn-primary-action" href="placement-b2.html" class="btn btn-primary" style="display: none;">Перейти до B2 Diagnostic →</a>
+                        <button id="btn-secondary-action" class="btn btn-orange">Переглянути мій навчальний фокус<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                        <button id="btn-review" class="btn btn-outline">Переглянути мої відповіді</button>
+                        <button id="btn-restart" class="btn btn-outline" style="border: none;">Пройти тест знову</button>
+                    </div>
+
+                    <!-- LEARNING FOCUS LOADING STATE -->
+                    <div id="focus-loader" class="focus-loader">
+                        <div class="focus-spinner"></div>
+                        <p style="font-weight: 600; color: var(--dark);">Аналізуємо результати та створюємо ваш план...</p>
+                    </div>
+
+                    <!-- DYNAMIC LEARNING FOCUS SECTION -->
+                    <div id="learning-focus-section" class="learning-focus-container">
+                        <div class="focus-title">ОРІЄНТОВНИЙ НАВЧАЛЬНИЙ ФОКУС</div>
+
+                        <div class="focus-summary-grid">
+                            <div class="focus-summary-card">
+                                <div class="lbl">Поточний рівень</div>
+                                <div id="focus-curr-lvl" class="val">B1</div>
+                            </div>
+                            <div class="focus-summary-card">
+                                <div class="lbl">Наступна ціль</div>
+                                <div id="focus-tgt-lvl" class="val">B2</div>
+                            </div>
+                            <div class="focus-summary-card">
+                                <div class="lbl">Орієнтовна тривалість</div>
+                                <div id="focus-est-lessons" class="val">10 уроків</div>
+                            </div>
+                        </div>
+
+                        <div class="focus-distribution">
+                            <h4>Розподіл навчального фокусу</h4>
+                            <div id="focus-dist-container"></div>
+                        </div>
+
+                        <div id="focus-priorities-box" class="focus-priorities">
+                            <h4>Пріоритетні теми для опрацювання</h4>
+                            <div id="focus-priority-tags" class="priority-tags"></div>
+                        </div>
+
+                        <div class="lesson-path">
+                            <h4>Ваша рекомендована послідовність уроків</h4>
+                            <div id="focus-lesson-sequence" class="lesson-sequence"></div>
+                        </div>
+                    </div>
+
+                    <div class="result-brand-stamp">
+                        <div class="stamp-logo-mark">RT</div>
+                        <div class="stamp-name">Ruslan Kliuchka</div>
+                        <div class="stamp-handle">@ruslan_the_teacher</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW SCREEN -->
+            <div id="review-screen" class="screen">
+                <div class="card">
+                    <div class="review-header">
+                        <h2>Ваші відповіді</h2>
+                        <button id="btn-close-review" class="btn btn-outline" style="padding: 0.5rem 1rem; min-height: 40px; font-size: 0.9rem;">Закрити</button>
+                    </div>
+                    <div id="review-list" class="review-list"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="brand-footer">
+        <div class="footer-content">
+            <div class="footer-brand">Ruslan Kliuchka</div>
+            <div class="footer-handle">@ruslan_the_teacher</div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/ruslan_the_teacher" target="_blank" rel="noopener">Instagram</a> &middot;
+                <a href="https://www.tiktok.com/@ruslan_the_teacher" target="_blank" rel="noopener">TikTok</a>
+            </div>
+            <div class="footer-copyright">&copy; 2026 Ruslan Kliuchka. Усі права захищено.</div>
+        </div>
+    </footer>
+document.addEventListener('DOMContentLoaded', function() {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // 1. CONFIGURATION (B1 Level Thresholds)
+            const PLACEMENT_CONFIG = {
+                b1DevelopingMax: 16,
+                b1PlusMax: 23,
+                readyForB2Min: 24,
+                minimumSkillPercentage: 60,
+                grammarMinimum: 65,
+                vocabularyMinimum: 65
+            };
+
+            // 2. TEXT ASSETS (B1 Level)
+            const texts = {
+                t1: "Last weekend, I went to a music festival with my friends. We had been looking forward to it for months. By the time we arrived, the first band had already started playing. Unfortunately, it rained heavily, so we had to buy umbrellas. Despite the terrible weather, we enjoyed ourselves and even managed to meet the lead singer of our favorite rock group!",
+                t2: "The new smartwatch, which was released last month, has received mixed reviews. While its battery life is significantly better than the previous model, many users complain that the screen is difficult to read in bright sunlight. If the company updates the software, it might solve some of these minor issues. However, unless you really need a new watch, I suggest waiting for the next version."
+            };
+
+            // 3. LEARNING MODULES LIBRARY (Pedagogical Sequence for B1)
+            const MODULES_DB = [
+                { id: "tense review", title: "Tense Review (Present, Past, Future)", goal: "Впевнено розрізняти та використовувати базові часи.", skill: "grammar", seq: 1 },
+                { id: "present perfect vs past simple", title: "Present Perfect vs Past Simple", goal: "Чітко розрізняти завершені події та життєвий досвід.", skill: "grammar", seq: 2 },
+                { id: "present perfect continuous", title: "Present Perfect Continuous", goal: "Говорити про дії, що почалися в минулому і тривають досі.", skill: "grammar", seq: 3 },
+                { id: "past perfect", title: "Past Perfect", goal: "Описувати події, що сталися до іншої дії в минулому.", skill: "grammar", seq: 4 },
+                { id: "future forms", title: "Future Forms & Arrangements", goal: "Говорити про плани, прогнози та розклади.", skill: "grammar", seq: 5 },
+                { id: "conditionals", title: "First & Second Conditionals", goal: "Будувати реальні та нереальні умовні речення.", skill: "grammar", seq: 6 },
+                { id: "passive voice", title: "Passive Voice", goal: "Зміщувати акцент на дію, а не на виконавця.", skill: "grammar", seq: 7 },
+                { id: "reported speech", title: "Reported Speech", goal: "Передавати слова інших людей.", skill: "grammar", seq: 8 },
+                { id: "modals deduction", title: "Modals of Deduction (must, might, can't)", goal: "Робити логічні припущення та висновки.", skill: "grammar", seq: 9 },
+                { id: "gerund infinitive", title: "Gerunds & Infinitives", goal: "Правильно вживати дієслова після інших дієслів або прийменників.", skill: "grammar", seq: 10 },
+                { id: "relative clauses", title: "Relative Clauses (who, which, whose)", goal: "Уточнювати інформацію про людей та речі.", skill: "grammar", seq: 11 },
+                
+                { id: "phrasal verbs", title: "Phrasal Verbs (B1)", goal: "Використовувати найпоширеніші фразові дієслова рівня B1.", skill: "vocabulary", seq: 12 },
+                { id: "collocations", title: "Common Collocations", goal: "Вживати природні словосполучення (make/do, catch/miss).", skill: "vocabulary", seq: 13 },
+                { id: "work money vocab", title: "Vocabulary: Work, Money & Education", goal: "Говорити про кар'єру, фінанси та навчання.", skill: "vocabulary", seq: 14 },
+                { id: "relationships vocab", title: "Vocabulary: Relationships & Personality", goal: "Описувати характер та стосунки між людьми.", skill: "vocabulary", seq: 15 },
+                { id: "linking words", title: "Linking Words & Connectors", goal: "Зв'язувати ідеї в тексті та мовленні (although, however, despite).", skill: "vocabulary", seq: 16 },
+                
+                { id: "opinions agree", title: "Functional: Opinions & Agreeing", goal: "Висловлювати думку, погоджуватися та дискутувати.", skill: "functional", seq: 17 },
+                { id: "apologies", title: "Functional: Apologies & Excuses", goal: "Ввічливо вибачатися та пояснювати причини.", skill: "functional", seq: 18 },
+                { id: "clarification", title: "Functional: Asking for Clarification", goal: "Перепитувати та уточнювати інформацію під час розмови.", skill: "functional", seq: 19 },
+                
+                { id: "reading inference", title: "Reading: Reading between the lines", goal: "Розуміти прихований зміст та підтекст.", skill: "reading", seq: 20 },
+                { id: "reading details", title: "Reading: Extracting Key Info", goal: "Швидко знаходити важливі деталі у складніших текстах.", skill: "reading", seq: 21 },
+                
+                { id: "listening arrangements", title: "Listening: Changes in Plans", goal: "Сприймати на слух зміни у домовленостях та причинах.", skill: "listening", seq: 22 },
+                { id: "listening context", title: "Listening: Understanding Context", goal: "Визначати ситуацію, наміри мовця та його ставлення.", skill: "listening", seq: 23 },
+                { id: "listening details", title: "Listening: Specific Details", goal: "Вловлювати точну інформацію з монологів чи оголошень.", skill: "listening", seq: 24 }
+            ];
+
+            // 3.1 PREREQUISITES MAP
+            const PREREQUISITES = {
+                "past perfect": ["tense review"],
+                "conditionals": ["tense review"],
+                "passive voice": ["tense review"],
+                "reported speech": ["tense review"],
+                "listening context": ["phrasal verbs"]
+            };
+
+            // 4. QUESTIONS DATA (B1 Level)
+            const questions = [
+                // Grammar (11 questions)
+                { id: 1, level: "B1", skill: "grammar", topic: "past perfect", difficulty: 2, question: "By the time we got to the cinema, the film ___.", options: ["started", "was starting", "had started", "has started"], correct: 2 },
+                { id: 2, level: "B1", skill: "grammar", topic: "present perfect continuous", difficulty: 2, question: "You look tired. ___ you ___?", options: ["Have / worked", "Have / been working", "Are / working", "Do / work"], correct: 1 },
+                { id: 3, level: "B1", skill: "grammar", topic: "conditionals", difficulty: 2, question: "If I ___ more money, I ___ a new car.", options: ["have / will buy", "had / would buy", "have / would buy", "had / will buy"], correct: 1 },
+                { id: 4, level: "B1", skill: "grammar", topic: "conditionals", difficulty: 2, question: "I will call you as soon as I ___ home.", options: ["arrive", "will arrive", "arrived", "am arriving"], correct: 0 },
+                { id: 5, level: "B1", skill: "grammar", topic: "passive voice", difficulty: 2, question: "The novel '1984' ___ by George Orwell.", options: ["wrote", "was writing", "was written", "writes"], correct: 2 },
+                { id: 6, level: "B1", skill: "grammar", topic: "reported speech", difficulty: 2, question: "He said that he ___ tired.", options: ["is", "was", "has been", "will be"], correct: 1 },
+                { id: 7, level: "B1", skill: "grammar", topic: "modals deduction", difficulty: 2, question: "She's been studying all day. She ___ be exhausted.", options: ["must", "can", "could", "ought to"], correct: 0 },
+                { id: 8, level: "B1", skill: "grammar", topic: "gerund infinitive", difficulty: 2, question: "I really enjoy ___ new people.", options: ["meet", "to meet", "meeting", "met"], correct: 2 },
+                { id: 9, level: "B1", skill: "grammar", topic: "gerund infinitive", difficulty: 2, question: "We decided ___ at home this weekend.", options: ["staying", "stay", "stayed", "to stay"], correct: 3 },
+                { id: 10, level: "B1", skill: "grammar", topic: "relative clauses", difficulty: 2, question: "That's the man ___ stole my bag!", options: ["which", "who", "whose", "where"], correct: 1 },
+                { id: 11, level: "B1", skill: "grammar", topic: "present perfect vs past simple", difficulty: 2, question: "I ___ to Paris three times in my life.", options: ["went", "have been", "have gone", "was"], correct: 1 },
+                
+                // Vocabulary (8 questions)
+                { id: 12, level: "B1", skill: "vocabulary", topic: "phrasal verbs", difficulty: 2, question: "I'm really looking ___ to my holiday.", options: ["for", "after", "forward", "up"], correct: 2 },
+                { id: 13, level: "B1", skill: "vocabulary", topic: "collocations", difficulty: 2, question: "She ___ a big mistake when she quit her job.", options: ["did", "made", "had", "took"], correct: 1 },
+                { id: 14, level: "B1", skill: "vocabulary", topic: "work money vocab", difficulty: 2, question: "I don't have enough cash. Can I pay ___ credit card?", options: ["in", "on", "by", "with"], correct: 2 },
+                { id: 15, level: "B1", skill: "vocabulary", topic: "work money vocab", difficulty: 2, question: "If you want the job, you need to send them your ___.", options: ["recipe", "CV", "form", "ticket"], correct: 1 },
+                { id: 16, level: "B1", skill: "vocabulary", topic: "relationships vocab", difficulty: 2, question: "My brother and I don't really ___ on well. We always argue.", options: ["get", "take", "put", "make"], correct: 0 },
+                { id: 17, level: "B1", skill: "vocabulary", topic: "phrasal verbs", difficulty: 2, question: "Don't forget to ___ off the lights before you leave.", options: ["make", "put", "turn", "close"], correct: 2 },
+                { id: 18, level: "B1", skill: "vocabulary", topic: "linking words", difficulty: 2, question: "___ it was raining heavily, we still went for a walk.", options: ["Because", "However", "Although", "Despite"], correct: 2 },
+                { id: 19, level: "B1", skill: "vocabulary", topic: "collocations", difficulty: 2, question: "We need to ___ a decision soon.", options: ["do", "make", "take", "have"], correct: 1 },
+                
+                // Reading (5 questions)
+                { id: 20, level: "B1", skill: "reading", topic: "reading details", difficulty: 2, readingText: texts.t1, question: "Why did they buy umbrellas?", options: ["They lost their old ones", "Because it started raining unexpectedly", "To look fashionable", "Because the band gave them out"], correct: 1 },
+                { id: 21, level: "B1", skill: "reading", topic: "reading inference", difficulty: 3, readingText: texts.t1, question: "What happened before they arrived?", options: ["The rain stopped", "They met the lead singer", "The first band began their performance", "They bought umbrellas"], correct: 2 },
+                { id: 22, level: "B1", skill: "reading", topic: "reading details", difficulty: 2, readingText: texts.t2, question: "What is one problem with the smartwatch?", options: ["The battery dies too quickly", "The display is hard to see outside", "It doesn't have software", "It is too expensive"], correct: 1 },
+                { id: 23, level: "B1", skill: "reading", topic: "reading inference", difficulty: 3, readingText: texts.t2, question: "What does the writer recommend?", options: ["Buying it immediately", "Not buying it right now unless necessary", "Waiting for the software update to buy it", "Buying the previous model instead"], correct: 1 },
+                { id: 24, level: "B1", skill: "reading", topic: "reading inference", difficulty: 3, readingText: texts.t2, question: "Who might fix the issues?", options: ["The users", "The shop", "The manufacturer through a software update", "Nobody"], correct: 2 },
+
+                // Functional & Listening (6 questions)
+                { id: 25, level: "B1", skill: "functional", topic: "opinions agree", difficulty: 2, question: "\"I think this movie is really boring.\" - \"___\"", options: ["So do I.", "I am too.", "Neither do I.", "I don't think."], correct: 0 },
+                { id: 26, level: "B1", skill: "functional", topic: "apologies", difficulty: 2, question: "\"I'm so sorry for being late.\" - \"___\"", options: ["It doesn't matter.", "Don't worry about it.", "You are welcome.", "I am sorry too."], correct: 1 },
+                { id: 27, level: "B1", skill: "functional", topic: "clarification", difficulty: 2, question: "\"Can you ___ that again, please? I didn't quite catch it.\"", options: ["talk", "tell", "say", "speak"], correct: 2 },
+                { id: 28, level: "B1", skill: "listening", topic: "listening arrangements", difficulty: 3, isListening: true, listeningText: "I know we agreed to meet at the restaurant at 7:00, but I'm stuck in traffic. Can you order me a salad? I should be there by 7:20.", question: "What does the speaker want the other person to do?", options: ["Meet them in traffic", "Wait outside the restaurant", "Order a meal for them", "Leave the restaurant at 7:20"], correct: 2 },
+                { id: 29, level: "B1", skill: "listening", topic: "listening details", difficulty: 3, isListening: true, listeningText: "Flight 804 to Madrid is delayed by two hours due to severe weather conditions. Passengers are advised to wait in the departure lounge.", question: "Why is the flight departing late?", options: ["Because of bad weather", "Because the plane is broken", "Because of a strike", "Because it is too early"], correct: 0 },
+                { id: 30, level: "B1", skill: "listening", topic: "listening context", difficulty: 3, isListening: true, listeningText: "I bought this sweater yesterday, but it's a bit too tight. Could I exchange it for a larger size, or perhaps get a refund?", question: "What is the main purpose of the speaker?", options: ["To buy a new sweater", "To return or change an item of clothing", "To ask for a discount", "To complain about the price"], correct: 1 }
+            ];
+
+            // 5. STATE
+            let state = { completed: false, currentIndex: 0, answers: {}, score: 0, resultLevel: "", skillStats: {}, topicStats: {}, strengths: [], weaknesses: [], learningPlan: null };
+            const totalQuestions = questions.length;
+
+            // 6. DOM ELEMENTS
+            const dom = {
+                screens: { start: document.getElementById('start-screen'), test: document.getElementById('test-screen'), result: document.getElementById('result-screen'), review: document.getElementById('review-screen') },
+                buttons: { start: document.getElementById('btn-start'), prev: document.getElementById('btn-prev'), next: document.getElementById('btn-next'), finish: document.getElementById('btn-finish'), restart: document.getElementById('btn-restart'), playAudio: document.getElementById('btn-play-audio'), primaryAction: document.getElementById('btn-primary-action'), secondaryAction: document.getElementById('btn-secondary-action'), review: document.getElementById('btn-review'), closeReview: document.getElementById('btn-close-review') },
+                ui: { qNum: document.getElementById('current-q-num'), progress: document.getElementById('progress-bar'), qText: document.getElementById('question-text'), optionsContainer: document.getElementById('options-container'), errorMsg: document.getElementById('error-msg'), readingBox: document.getElementById('reading-box'), listeningBox: document.getElementById('listening-box'), finalScore: document.getElementById('final-score'), verdictCard: document.getElementById('verdict-card'), verdictLevel: document.getElementById('verdict-level'), verdictDesc: document.getElementById('verdict-desc'), skillsContainer: document.getElementById('skills-container'), strengthsList: document.getElementById('strengths-list'), weaknessesList: document.getElementById('weaknesses-list'), headerBadge: document.getElementById('header-route-badge'), resultActions: document.getElementById('result-actions-container'), focusLoader: document.getElementById('focus-loader'), focusSection: document.getElementById('learning-focus-section'), focusCurr: document.getElementById('focus-curr-lvl'), focusTgt: document.getElementById('focus-tgt-lvl'), focusEst: document.getElementById('focus-est-lessons'), focusDist: document.getElementById('focus-dist-container'), focusPrioritiesBox: document.getElementById('focus-priorities-box'), focusPriorityTags: document.getElementById('focus-priority-tags'), focusSequence: document.getElementById('focus-lesson-sequence'), reviewList: document.getElementById('review-list') }
+            };
+
+            // 7. INITIALIZATION
+            function init() {
+                if (typeof RTStorageManager === 'undefined') return;
+                try {
+                    const history = RTStorageManager.getHistory();
+                    const data = history && history.success ? history.data : null;
+                    if (!data) return;
+                    const entries = data.entryTests || [];
+                    const lastEntry = entries[entries.length - 1];
+                    const a2Attempts = (data.placementA2 || data.placementTests || []);
+                    const lastA2 = Array.isArray(a2Attempts) ? a2Attempts[a2Attempts.length - 1] : null;
+                    if ((lastEntry && lastEntry.recommendedRoute === "B1") || (lastA2 && lastA2.resultLevel === "Ready for B1")) {
+                        dom.ui.headerBadge.style.display = 'block';
+                    }
+                } catch (e) { console.error('Помилка читання історії:', e); }
+            }
+
+            // 8. CORE FUNCTIONS
+            function switchScreen(screenName) {
+                Object.values(dom.screens).forEach(screen => {
+                    if(screen) screen.classList.remove('active');
+                });
+                if(dom.screens[screenName]) dom.screens[screenName].classList.add('active');
+            }
+
+            function startTest() {
+                state = { completed: false, currentIndex: 0, answers: {}, score: 0, resultLevel: "", skillStats: {}, topicStats: {}, strengths: [], weaknesses: [], learningPlan: null };
+                dom.buttons.secondaryAction.style.display = 'inline-flex';
+                dom.ui.focusSection.style.display = 'none';
+                switchScreen('test');
+                renderQuestion();
+            }
+
+            function renderQuestion() {
+                const q = questions[state.currentIndex];
+                dom.ui.qNum.textContent = state.currentIndex + 1;
+                dom.ui.progress.style.width = `${(state.currentIndex / totalQuestions) * 100}%`;
+                dom.ui.errorMsg.style.display = 'none';
+                
+                dom.ui.qText.innerHTML = q.question;
+                
+                if (q.readingText) { dom.ui.readingBox.innerHTML = q.readingText; dom.ui.readingBox.style.display = 'block'; } 
+                else { dom.ui.readingBox.style.display = 'none'; }
+
+                if (q.isListening) {
+                    dom.ui.listeningBox.style.display = 'block';
+                    dom.buttons.playAudio.onclick = () => playAudio(q.listeningText, dom.buttons.playAudio);
+                } else {
+                    dom.ui.listeningBox.style.display = 'none';
+                    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+                }
+
+                dom.ui.optionsContainer.innerHTML = '';
+                q.options.forEach((optText, index) => {
+                    const label = document.createElement('label'); label.className = 'option-label';
+                    const input = document.createElement('input'); input.type = 'radio'; input.name = 'q-opt'; input.className = 'option-input'; input.value = index;
+                    
+                    if (state.answers[state.currentIndex] === index) { input.checked = true; label.classList.add('selected'); }
+                    
+                    input.addEventListener('change', () => {
+                        document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+                        label.classList.add('selected');
+                        dom.ui.errorMsg.style.display = 'none';
+                    });
+
+                    const textSpan = document.createElement('span'); textSpan.className = 'option-text'; textSpan.textContent = optText;
+                    label.appendChild(input); label.appendChild(textSpan);
+                    dom.ui.optionsContainer.appendChild(label);
+                });
+
+                dom.buttons.prev.disabled = state.currentIndex === 0;
+                if (state.currentIndex === totalQuestions - 1) { dom.buttons.next.style.display = 'none'; dom.buttons.finish.style.display = 'inline-flex'; } 
+                else { dom.buttons.next.style.display = 'inline-flex'; dom.buttons.finish.style.display = 'none'; }
+            }
+
+            function playAudio(text, btn) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Аудіо недоступне у вашому браузері.");
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = "en-US"; utterance.rate = 0.9;
+                utterance.onstart = () => btn.classList.add('playing');
+                utterance.onend = () => btn.classList.remove('playing');
+                utterance.onerror = () => {
+                    btn.classList.remove('playing');
+                    console.warn("Speech synthesis error or blocked.");
+                    alert("Помилка відтворення аудіо. Перевірте гучність або налаштування браузера.");
+                };
+                window.speechSynthesis.speak(utterance);
+            }
+
+            function saveAnswer() {
+                const selected = document.querySelector('input[name="q-opt"]:checked');
+                if (selected) { state.answers[state.currentIndex] = parseInt(selected.value); return true; }
+                return false;
+            }
+
+            function goNext() { if (!saveAnswer()) { dom.ui.errorMsg.style.display = 'block'; return; } if (state.currentIndex < totalQuestions - 1) { if('speechSynthesis' in window) window.speechSynthesis.cancel(); state.currentIndex++; renderQuestion(); } }
+            function goPrev() { saveAnswer(); dom.ui.errorMsg.style.display = 'none'; if (state.currentIndex > 0) { if('speechSynthesis' in window) window.speechSynthesis.cancel(); state.currentIndex--; renderQuestion(); } }
+            
+            function finishTest() {
+                if (state.completed) return;
+                if (!saveAnswer()) { dom.ui.errorMsg.style.display = 'block'; return; }
+                state.completed = true;
+                if('speechSynthesis' in window) window.speechSynthesis.cancel();
+                processResults();
+                generateLearningPlan();
+                saveToStorage();
+                renderResultsUI();
+                switchScreen('result');
+            }
+
+            function processResults() {
+                const skills = { grammar: {c:0,t:0}, vocabulary: {c:0,t:0}, reading: {c:0,t:0}, listening: {c:0,t:0}, functional: {c:0,t:0} };
+                const topics = {};
+                state.score = 0;
+
+                questions.forEach((q, i) => {
+                    const isCorrect = state.answers[i] === q.correct;
+                    if (isCorrect) state.score++;
+                    if(skills[q.skill]) { skills[q.skill].t++; if(isCorrect) skills[q.skill].c++; }
+                    if(!topics[q.topic]) topics[q.topic] = {c:0, t:0};
+                    topics[q.topic].t++; if(isCorrect) topics[q.topic].c++;
+                });
+
+                for(let k in skills) { state.skillStats[k] = skills[k].t > 0 ? Math.round((skills[k].c / skills[k].t)*100) : 0; }
+                for(let k in topics) { state.topicStats[k] = Math.round((topics[k].c / topics[k].t)*100); }
+
+                // Determine Verdict Level for B1
+                if (state.score <= PLACEMENT_CONFIG.b1DevelopingMax) {
+                    state.resultLevel = "B1 Developing";
+                    state.verdictMsg = "Ви формуєте базу B1. Варто сфокусуватися на складніших часах та лексиці середнього рівня.";
+                    state.uiClass = "bg-developing";
+                } else if (state.score <= PLACEMENT_CONFIG.b1PlusMax) {
+                    state.resultLevel = "B1+";
+                    state.verdictMsg = "Впевнений B1 — наближаєтесь до B2. У вас хороша база, але певні теми потребують заповнення прогалин.";
+                    state.uiClass = "bg-b1plus"; // Reuse primary colors
+                } else {
+                    if (state.skillStats.grammar >= PLACEMENT_CONFIG.grammarMinimum && state.skillStats.vocabulary >= PLACEMENT_CONFIG.vocabularyMinimum && state.skillStats.reading >= PLACEMENT_CONFIG.minimumSkillPercentage && state.skillStats.listening >= PLACEMENT_CONFIG.minimumSkillPercentage && state.skillStats.functional >= PLACEMENT_CONFIG.minimumSkillPercentage) {
+                        state.resultLevel = "Ready for B2";
+                        state.verdictMsg = "Ваш фундамент B1 достатньо міцний. Ви готові переходити до діагностики рівня B2.";
+                        state.uiClass = "bg-ready";
+                    } else {
+                        state.resultLevel = "B1+";
+                        state.verdictMsg = "Майже готові до B2. Ваш загальний бал високий, але деякі ключові навички потребують додаткової практики.";
+                        state.uiClass = "bg-b1plus";
+                    }
+                }
+
+                // Strictly analyze Strengths (>= 80%) & Weaknesses (< 50%)
+                const sortedTopics = Object.entries(state.topicStats).sort((a,b) => b[1] - a[1]);
+                state.strengths = sortedTopics.filter(t => t[1] >= 80).map(t => t[0]);
+                state.weaknesses = sortedTopics.filter(t => t[1] < 50).map(t => t[0]);
+            }
+
+            // 9. DYNAMIC LEARNING PLAN GENERATOR (PERSONALISED & EXACT 100%)
+            function generateLearningPlan() {
+                const sl = state.resultLevel;
+                
+                // 9.1 Dynamic Focus Percentages (Strictly summing to 100%)
+                let sumWeights = 0;
+                let skillWeights = {};
+                for (let k in state.skillStats) {
+                    let score = state.skillStats[k];
+                    let w = 0;
+                    
+                    if (score <= 39) w = 50;       // HIGH PRIORITY
+                    else if (score <= 59) w = 30;  // PRIORITY
+                    else if (score <= 74) w = 15;  // PRACTICE
+                    else if (score <= 89) w = 5;   // GOOD
+                    else w = 2;                    // STRONG (Maintenance)
+                    
+                    // Functional speaking USP boost - we must get them speaking
+                    if (k === 'functional' && score === 0) w += 40; 
+                    else if (k === 'functional' && score <= 39) w += 20;
+                    
+                    skillWeights[k] = w;
+                    sumWeights += w;
+                }
+
+                let focusArray = [];
+                let currentSum = 0;
+                for (let k in skillWeights) {
+                    let pct = Math.floor((skillWeights[k] / sumWeights) * 100);
+                    focusArray.push({ skill: k, pct: pct, origScore: state.skillStats[k] });
+                    currentSum += pct;
+                }
+                
+                // Absorb rounding difference to guarantee exactly 100%
+                focusArray.sort((a, b) => b.pct - a.pct);
+                let remainder = 100 - currentSum;
+                for(let i = 0; i < remainder; i++) {
+                    if (focusArray[i]) focusArray[i].pct += 1;
+                }
+
+                // 9.2 Build Target Topics using Weaknesses and Prerequisites
+                let targetTopicsMap = new Map();
+                
+                function addTopicWithPrereqs(topicId, score, isPrereq, overrideReasonType) {
+                    if (targetTopicsMap.has(topicId)) return;
+
+                    // Evaluate pedagogical prerequisites FIRST
+                    if (PREREQUISITES[topicId]) {
+                        PREREQUISITES[topicId].forEach(preq => {
+                            let pScore = state.topicStats[preq] !== undefined ? state.topicStats[preq] : 0;
+                            if (pScore < 80) { // If prereq isn't fully mastered
+                                addTopicWithPrereqs(preq, pScore, true);
+                            }
+                        });
+                    }
+
+                    // Determine accurate reason and priority label
+                    let reason = "";
+                    let priorityLevel = "";
+                    
+                    if (isPrereq) {
+                        reason = "Ця базова тема є необхідною (prerequisite) для розуміння подальшого матеріалу.";
+                        priorityLevel = "prerequisite";
+                    } else if (overrideReasonType === "functional_boost" || (state.skillStats.functional === 0 && ["opinions agree", "clarification", "apologies"].includes(topicId))) {
+                        reason = "Розвиток розмовних навичок є критичним пріоритетом для вільного спілкування.";
+                        priorityLevel = "high";
+                    } else if (score < 40) {
+                        reason = "Ця тема є однією з головних зон, які потребують суттєвого покращення за результатами тесту.";
+                        priorityLevel = "high";
+                    } else {
+                        reason = "Виявлено певні прогалини, тема потребує додаткової практики для впевненого використання.";
+                        priorityLevel = "priority";
+                    }
+
+                    if (topicId === "reading details" && score < 60) {
+                        reason = "Практика пошуку конкретних фактів у текстах значно покращить розуміння прочитаного.";
+                    }
+
+                    targetTopicsMap.set(topicId, { score: score, reason: reason, priority: priorityLevel });
+                }
+
+                // Inject actual weaknesses
+                for (let t in state.topicStats) {
+                    let score = state.topicStats[t];
+                    if (score < 60) {
+                        addTopicWithPrereqs(t, score, false);
+                    }
+                }
+
+                // Functional Exception Rule (Ensure rich speaking if weak)
+                if (state.skillStats.functional < 50) {
+                    addTopicWithPrereqs("opinions agree", state.topicStats["opinions agree"]||0, false, "functional_boost");
+                    addTopicWithPrereqs("clarification", state.topicStats["clarification"]||0, false, "functional_boost");
+                }
+
+                // Convert map to array of full module objects
+                let candidates = [];
+                targetTopicsMap.forEach((data, id) => {
+                    let mod = MODULES_DB.find(m => m.id === id);
+                    if (mod) candidates.push({ ...mod, reason: data.reason, priority: data.priority });
+                });
+
+                // Pedagogical Sort (by module sequence defined in DB)
+                candidates.sort((a, b) => a.seq - b.seq);
+
+                // 9.3 Construct Lesson Sequence
+                let lessons = [];
+                let estimatedLessons = "";
+                let target = "";
+                
+                if (sl === "Ready for B2") {
+                    estimatedLessons = "3-4 уроки";
+                    target = "B2";
+                    lessons.push({ number: 1, topic: "B1 Comprehensive Review", skill: "grammar", goal: "Закріпити фундамент B1 перед переходом на рівень вище (Upper-Intermediate).", reason: "Підготовка до старту курсу B2.", priority: "maintenance" });
+                    lessons.push({ number: 2, topic: "B2 Vocabulary Introduction", skill: "vocabulary", goal: "Розширити лексичний запас для складніших розмов.", reason: "Забезпечення комфортного старту на новому рівні.", priority: "practice" });
+                    lessons.push({ number: 3, topic: "Speaking & Fluency Bridge", skill: "functional", goal: "Використовувати вивчене в реальних діалогах та дискусіях.", reason: "Тренування вільного мовлення перед B2.", priority: "practice" });
+                } else {
+                    let isB1Plus = sl === "B1+";
+                    estimatedLessons = isB1Plus ? "6-10 уроків" : "8-12 уроків";
+                    target = isB1Plus ? "B2" : "Strong B1";
+                    
+                    let maxCore = isB1Plus ? 6 : 9;
+                    
+                    // SAFE ALGORITHM: Prevent Functional English from being sliced out
+                    let funcLessons = candidates.filter(c => c.skill === 'functional' || c.skill === 'speaking');
+                    let grammarVocabLessons = candidates.filter(c => c.skill !== 'functional' && c.skill !== 'speaking');
+                    let coreLessons = [];
+
+                    // If functional is weak, guarantee 1-2 functional lessons early
+                    if (state.skillStats.functional < 50 && funcLessons.length > 0) {
+                        let topFunc = funcLessons.shift(); // take highest priority functional
+                        let foundationGrammar = grammarVocabLessons.shift(); // take 1 foundational grammar
+                        if(foundationGrammar) coreLessons.push(foundationGrammar);
+                        if(topFunc) coreLessons.push(topFunc);
+                    }
+
+                    // Fill the rest up to maxCore
+                    let remainingLimit = maxCore - coreLessons.length;
+                    coreLessons = coreLessons.concat(grammarVocabLessons.slice(0, remainingLimit));
+
+                    // Restore pedagogical sequence
+                    coreLessons.sort((a, b) => a.seq - b.seq);
+
+                    let lNum = 1;
+                    coreLessons.forEach(c => {
+                        lessons.push({ number: lNum++, topic: c.title, skill: c.skill, goal: c.goal, reason: c.reason, priority: c.priority });
+                    });
+                    
+                    // Add Review & Check
+                    lessons.push({ number: lNum++, topic: "Functional English & Speaking Practice", skill: "functional", goal: "Застосувати вивчене у життєвих комунікативних ситуаціях.", reason: "Інтеграція граматики та лексики у вільне мовлення.", priority: "practice" });
+                    lessons.push({ number: lNum++, topic: "B1 Progress Check", skill: "assessment", goal: "Перевірити засвоєння матеріалу.", reason: "Оцінка готовності до наступних тем або переходу на B2.", priority: "practice" });
+                }
+                
+                // Get Priority Tags (Top 4 weak topics directly from analysis)
+                let priorityTopics = candidates.filter(c => c.priority === 'high' || c.priority === 'priority').slice(0, 4).map(c => c.title);
+                if (priorityTopics.length === 0) priorityTopics = ["Розмовна практика (Speaking)", "Розширення лексики (Vocabulary)"];
+
+                state.learningPlan = {
+                    currentLevel: sl,
+                    targetLevel: target,
+                    estimatedLessons: estimatedLessons,
+                    focus: focusArray,
+                    priorities: priorityTopics,
+                    lessons: lessons
+                };
+            }
+
+            function saveToStorage() {
+                if (typeof RTStorageManager === 'undefined') { console.error('RTStorageManager не знайдено. Результати не збережено.'); return; }
+                const resultObj = {
+                    score: state.score,
+                    total: totalQuestions,
+                    resultLevel: state.resultLevel,
+                    skills: state.skillStats,
+                    strengths: state.strengths,
+                    weaknesses: state.weaknesses,
+                    topicPerformance: state.topicStats,
+                    learningPlan: state.learningPlan,
+                    answers: state.answers
+                };
+                try {
+                    const attempt = RTStorageManager.addPlacementAttempt('B1', resultObj);
+                    if (attempt && !attempt.success) console.error('Помилка збереження результатів:', attempt.error);
+                } catch (e) { console.error('Критична помилка при збереженні:', e); }
+            }
+
+            function renderResultsUI() {
+                let curr = 0; const target = state.score; const step = Math.max(1000 / (target || 1), 20);
+                dom.ui.finalScore.textContent = "0";
+                const tmr = setInterval(() => { if (curr >= target) { clearInterval(tmr); dom.ui.finalScore.textContent = target; } else { curr++; dom.ui.finalScore.textContent = curr; } }, step);
+
+                dom.ui.verdictCard.className = `verdict-card ${state.uiClass}`;
+                dom.ui.verdictLevel.textContent = state.resultLevel;
+                dom.ui.verdictDesc.textContent = state.verdictMsg;
+
+                dom.ui.skillsContainer.innerHTML = '';
+                const skillLabels = { grammar: "Граматика (Grammar)", vocabulary: "Лексика (Vocabulary)", reading: "Читання (Reading)", listening: "Аудіювання (Listening)", functional: "Спілкування (Functional)" };
+                for (let k in skillLabels) {
+                    let pct = state.skillStats[k] || 0;
+                    dom.ui.skillsContainer.innerHTML += `
+                        <div class="skill-row">
+                            <div class="skill-header"><span>${skillLabels[k]}</span><span>${pct}%</span></div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0%" data-width="${pct}%"></div></div>
+                        </div>`;
+                }
+                setTimeout(() => { document.querySelectorAll('.skill-bar-fill').forEach(bar => bar.style.width = bar.getAttribute('data-width')); }, 100);
+
+                if (state.strengths.length > 0) {
+                    dom.ui.strengthsList.innerHTML = state.strengths.slice(0, 4).map(s => `<li>${s.charAt(0).toUpperCase() + s.slice(1)}</li>`).join('');
+                } else {
+                    dom.ui.strengthsList.innerHTML = `<li class="empty-state">Сильні сторони ще формуються...</li>`;
+                }
+
+                if (state.weaknesses.length > 0) {
+                    dom.ui.weaknessesList.innerHTML = state.weaknesses.slice(0, 4).map(w => `<li>${w.charAt(0).toUpperCase() + w.slice(1)}</li>`).join('');
+                } else {
+                    dom.ui.weaknessesList.innerHTML = `<li class="empty-state">Критичних слабких зон не виявлено!</li>`;
+                }
+
+                if (state.resultLevel === "Ready for B2") {
+                    dom.buttons.primaryAction.style.display = "inline-flex";
+                } else {
+                    dom.buttons.primaryAction.style.display = "none";
+                }
+            }
+
+            // 10. SHOW LEARNING FOCUS ACTION
+            dom.buttons.secondaryAction.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.display = 'none'; 
+                
+                dom.ui.focusLoader.style.display = 'block';
+                dom.ui.focusLoader.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                setTimeout(() => {
+                    dom.ui.focusLoader.style.display = 'none';
+                    renderLearningFocusUI();
+                    dom.ui.focusSection.style.display = 'block';
+                    dom.ui.focusSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 600);
+            });
+
+            function renderLearningFocusUI() {
+                const plan = state.learningPlan;
+                if (!plan) return;
+
+                dom.ui.focusCurr.textContent = plan.currentLevel;
+                dom.ui.focusTgt.textContent = plan.targetLevel;
+                dom.ui.focusEst.textContent = plan.estimatedLessons;
+
+                // Distribution Bars
+                dom.ui.focusDist.innerHTML = '';
+                const labelsMap = { grammar: "Граматика", vocabulary: "Лексика", reading: "Читання", listening: "Аудіювання", functional: "Спілкування" };
+                
+                plan.focus.forEach(f => {
+                    let isMaintenance = f.origScore >= 90;
+                    let markup = `
+                        <div class="dist-row">
+                            <div class="dist-label">${labelsMap[f.skill] || f.skill}</div>
+                            <div class="dist-bar-wrapper">
+                                <div class="dist-bar-fill" style="width: ${f.pct}%;"></div>
+                            </div>
+                            <div class="dist-pct">${f.pct}%</div>
+                            ${isMaintenance ? `<div class="dist-maintenance">Підтримка</div>` : ``}
+                        </div>
+                    `;
+                    dom.ui.focusDist.innerHTML += markup;
+                });
+
+                // Priority Tags
+                if (plan.currentLevel === "Ready for B2") {
+                    dom.ui.focusPrioritiesBox.style.display = 'none';
+                } else {
+                    dom.ui.focusPrioritiesBox.style.display = 'block';
+                    dom.ui.focusPriorityTags.innerHTML = plan.priorities.map((p, i) => `
+                        <div class="priority-tag"><span>${i+1}.</span> ${p}</div>
+                    `).join('');
+                }
+
+                // Lesson Sequence
+                dom.ui.focusSequence.innerHTML = plan.lessons.map(l => {
+                    let prioLabel = "Пріоритет";
+                    let prioClass = "priority";
+                    if(l.priority === "high") { prioLabel = "Високий пріоритет"; prioClass = "high"; }
+                    else if(l.priority === "prerequisite") { prioLabel = "Фундамент"; prioClass = "preq"; }
+                    else if(l.priority === "maintenance") { prioLabel = "Підтримка"; prioClass = "maint"; }
+                    else if(l.priority === "practice") { prioLabel = "Практика"; prioClass = "prac"; }
+                    else if(l.priority === "good") { prioLabel = "Добре"; prioClass = "prac"; }
+
+                    return `
+                    <div class="lesson-card">
+                        <div class="lesson-num">${l.number}</div>
+                        <div class="lesson-info">
+                            <div class="lesson-header">
+                                <h5>${l.topic}</h5>
+                                <span class="badge-priority ${prioClass}">${prioLabel}</span>
+                            </div>
+                            <p><strong>Ціль:</strong> ${l.goal}</p>
+                            <p class="lesson-reason"><strong>Чому це в плані:</strong> ${l.reason}</p>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // REVIEW FUNCTIONALITY
+            function showReview() {
+                dom.ui.reviewList.innerHTML = '';
+                questions.forEach((q, idx) => {
+                    const userAnsIdx = state.answers[idx];
+                    const isCorrect = userAnsIdx === q.correct;
+                    const statusClass = isCorrect ? 'correct' : 'incorrect';
+                    const userAnsText = userAnsIdx !== undefined ? q.options[userAnsIdx] : 'Немає відповіді';
+                    const correctAnsText = q.options[q.correct];
+
+                    const itemHTML = `
+                        <div class="review-item ${statusClass}">
+                            <div class="review-q-header">
+                                <span>Питання ${idx + 1}</span>
+                                <span>B1 Diagnostic</span>
+                            </div>
+                            <div class="review-question">${q.question}</div>
+                            <div class="review-answers">
+                                <div class="answer-row">
+                                    <span class="answer-label">Ваша відповідь:</span>
+                                    <span class="${isCorrect ? 'text-success' : 'text-danger'}">${userAnsText}</span>
+                                </div>
+                                ${!isCorrect ? `
+                                <div class="answer-row">
+                                    <span class="answer-label">Правильна відповідь:</span>
+                                    <span class="text-success">${correctAnsText}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                    dom.ui.reviewList.insertAdjacentHTML('beforeend', itemHTML);
+                });
+                switchScreen('review');
+            }
+
+            function hideReview() {
+                switchScreen('result');
+            }
+
+            // 11. BIND GENERAL EVENT LISTENERS
+            dom.buttons.start.addEventListener('click', startTest);
+            dom.buttons.next.addEventListener('click', goNext);
+            dom.buttons.prev.addEventListener('click', goPrev);
+            dom.buttons.finish.addEventListener('click', finishTest);
+            dom.buttons.restart.addEventListener('click', () => { if(confirm('Почати тест знову? Попередній результат залишиться в історії.')) switchScreen('start'); });
+            
+            if(dom.buttons.review) dom.buttons.review.addEventListener('click', showReview);
+            if(dom.buttons.closeReview) dom.buttons.closeReview.addEventListener('click', hideReview);
+            
+            init();
+        });
+    </script>
+
+    <!-- VISUAL-ONLY ENHANCEMENTS (no test data, scoring or storage touched) -->
+    <script>
+    (function () {
+        var root = document.documentElement;
+
+        // Question transition + aria progress
+        var qNum = document.getElementById('current-q-num');
+        var stage = document.getElementById('q-stage');
+        var bar = document.getElementById('progress-bar');
+        var track = bar ? bar.parentNode : null;
+        var lastQ = 0;
+        if (qNum && stage) {
+            new MutationObserver(function () {
+                var n = parseInt(qNum.textContent, 10) || 1;
+                var back = n < lastQ;
+                lastQ = n;
+                stage.classList.remove('q-anim', 'back');
+                void stage.offsetWidth;
+                stage.classList.add('q-anim');
+                if (back) stage.classList.add('back');
+                if (track) track.setAttribute('aria-valuenow', String(n - 1));
+            }).observe(qNum, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Animated radial score (mirrors the count-up already done by the original script)
+        var scoreEl = document.getElementById('final-score');
+        var totalEl = document.getElementById('score-total');
+        var ring = document.getElementById('score-ring-val');
+        var C = 339.292;
+        if (scoreEl && ring) {
+            new MutationObserver(function () {
+                var n = parseInt(scoreEl.textContent, 10) || 0;
+                var t = parseInt(totalEl && totalEl.textContent, 10) || 30;
+                ring.style.strokeDashoffset = String(C * (1 - Math.min(n / t, 1)));
+            }).observe(scoreEl, { childList: true, characterData: true, subtree: true });
+        }
+
+        // Skill cards: status label + colour tier derived from the displayed percentage
+        var skills = document.getElementById('skills-container');
+        if (skills) {
+            var busy = false;
+            new MutationObserver(function () {
+                if (busy) return;
+                busy = true;
+                skills.querySelectorAll('.skill-row').forEach(function (row) {
+                    if (row.querySelector('.skill-status')) return;
+                    var spans = row.querySelectorAll('.skill-header span');
+                    var pct = parseInt(spans[spans.length - 1].textContent, 10) || 0;
+                    var tier = pct < 40 ? 'low' : (pct >= 75 ? 'high' : 'mid');
+                    var label = pct < 40 ? 'Потребує практики' : (pct >= 75 ? 'Сильна навичка' : 'Розвивається');
+                    row.setAttribute('data-tier', tier);
+                    var s = document.createElement('div');
+                    s.className = 'skill-status';
+                    s.textContent = label;
+                    row.appendChild(s);
+                });
+                busy = false;
+            }).observe(skills, { childList: true });
+        }
+    })();
+    </script>
+</body>
+</html>
